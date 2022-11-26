@@ -20,8 +20,8 @@ return new class extends Migration
             $table->timestamp("to");
             $table->string("room");
             $table->string("category");
-            $table->bigInteger("user_id")->unsigned();
-            $table->foreign("user_id")->references("id")->on("users")->onDelete("cascade");
+
+            $table->foreignId("creator_id")->constrained("users")->onDelete("cascade");
         });
     }
 

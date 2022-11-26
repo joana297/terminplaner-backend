@@ -21,14 +21,9 @@ return new class extends Migration
             $table->boolean("is_accepted");
             $table->string("rejection_reason");
 
-            $table->bigInteger("timeslot_id")->unsigned();
-            $table->foreign("timeslot_id")->references("id")->on("users")->onDelete("cascade");
-
-            $table->bigInteger("organizer_id")->unsigned();
-            $table->foreign("organizer_id")->references("id")->on("users")->onDelete("cascade");
-
-            $table->bigInteger("invitee_id")->unsigned();
-            $table->foreign("invitee_id")->references("id")->on("users")->onDelete("cascade");
+            $table->foreignId("timeslot_id")->constrained("timeslots")->onDelete("cascade");
+            $table->foreignId("organizer_id")->constrained("users")->onDelete("cascade");
+            $table->foreignId("invitee_id")->constrained("users")->onDelete("cascade");
         });
     }
 

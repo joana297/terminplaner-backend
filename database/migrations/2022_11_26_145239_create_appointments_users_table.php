@@ -14,13 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::create('appointments_users', function (Blueprint $table) {
-            //$table->id();
-            //$table->timestamps();
-            $table->bigInteger("appointment_id")->unsigned();
-            $table->foreign("appointment_id")->references("id")->on("users")->onDelete("cascade");
-
-            $table->bigInteger("attendee_id")->unsigned();
-            $table->foreign("attendee_id")->references("id")->on("users")->onDelete("cascade");
+            $table->foreignId("appointment_id")->constrained("appointments")->onDelete("cascade");
+            $table->foreignId("attendee_id")->constrained("users")->onDelete("cascade");
         });
     }
 
