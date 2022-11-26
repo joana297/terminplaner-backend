@@ -41,4 +41,8 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    public function timeslots() {
+        return $this->hasMany(Timeslot::class, 'creator_id');
+    }
 }

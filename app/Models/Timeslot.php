@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Timeslot extends Model
 {
     use HasFactory;
+
+    public function user() {
+        return $this->belongsTo(User::class, 'creator_id');
+    }
 }
