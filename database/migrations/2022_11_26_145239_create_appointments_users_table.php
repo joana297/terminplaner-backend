@@ -16,10 +16,10 @@ return new class extends Migration
         Schema::create('appointments_users', function (Blueprint $table) {
             //$table->id();
             //$table->timestamps();
-            $table->integer("appointment_id");
+            $table->bigInteger("appointment_id")->unsigned();
             $table->foreign("appointment_id")->references("id")->on("users")->onDelete("cascade");
 
-            $table->integer("attendee_id");
+            $table->bigInteger("attendee_id")->unsigned();
             $table->foreign("attendee_id")->references("id")->on("users")->onDelete("cascade");
         });
     }

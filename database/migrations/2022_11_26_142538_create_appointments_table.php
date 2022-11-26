@@ -21,13 +21,13 @@ return new class extends Migration
             $table->boolean("is_accepted");
             $table->string("rejection_reason");
 
-            $table->integer("timeslot_id");
+            $table->bigInteger("timeslot_id")->unsigned();
             $table->foreign("timeslot_id")->references("id")->on("users")->onDelete("cascade");
 
-            $table->integer("organizer_id");
+            $table->bigInteger("organizer_id")->unsigned();
             $table->foreign("organizer_id")->references("id")->on("users")->onDelete("cascade");
 
-            $table->integer("invitee_id");
+            $table->bigInteger("invitee_id")->unsigned();
             $table->foreign("invitee_id")->references("id")->on("users")->onDelete("cascade");
         });
     }
