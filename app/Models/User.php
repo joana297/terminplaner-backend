@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Notification;
 
 class User extends Authenticatable
 {
@@ -31,6 +32,11 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
         'remember_token',
+        'email_notifications',
+        'is_professor',
+        'needs_password_change',
+        'is_pending',
+        'email_verified_at'
     ];
 
     /**
@@ -44,5 +50,13 @@ class User extends Authenticatable
 
     public function timeslots() {
         return $this->hasMany(Timeslot::class, 'creator_id');
+    }
+
+    public function appointments() {
+        return $this->belongsToMany(Appointments::class, 'appointments_users', 'attendee_id');
+    }
+
+    public function notifications() {
+        return $this->hasMany(Notification::class);
     }
 }

@@ -2,6 +2,10 @@
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfessorsController;
+use App\Http\Controllers\StudentsController;
+use App\Http\Controllers\TimeslotsController;
+use App\Http\Controllers\NotificationsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,3 +21,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
+
+Route::apiResource('professors', ProfessorsController::class);
+Route::apiResource('professors.timeslots', TimeslotsController::class);
+Route::apiResource('professors.notifications', NotificationsController::class);
+// Route::apiResource('professors.timeslots.appointments', AppointmentsController::class); TODO: ?
+Route::apiResource('students', StudentsController::class);
+// Route::apiResource('students.appointments', AppointmentsController::class);
+Route::apiResource('students.notifications', NotificationsController::class);
