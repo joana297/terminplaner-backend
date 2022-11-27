@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Notification;
+use App\Http\Requests\PostNotificationRequest;
 
 class NotificationsController extends Controller
 {
@@ -26,7 +27,7 @@ class NotificationsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store($userID, Request $request)
+    public function store($userID, PostNotificationRequest $request)
     {
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);

@@ -42,7 +42,7 @@ class StudentsController extends Controller
     public function show($id)
     {
         $user = User::find($id);
-        if($user->is_professor) return response()->json(['message' => 'Not a student'], 404);
+        if($user == null || $user->is_professor) return response()->json(['message' => 'Not a student'], 404);
         return $user;
     }
 
