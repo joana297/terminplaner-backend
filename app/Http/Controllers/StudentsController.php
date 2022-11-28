@@ -41,8 +41,8 @@ class StudentsController extends Controller
      */
     public function show($id)
     {
-        $user = User::find($id);
-        if($user == null || $user->is_professor) return response()->json(['message' => 'Not a student'], 404);
+        $user = User::whereId($id)->where('is_professor', false)->get();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
         return $user;
     }
 
@@ -55,8 +55,8 @@ class StudentsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
-        if($user == null || $user->is_professor) return response()->json(['message' => 'Not a student'], 404);
+        $user = User::whereId($id)->where('is_professor', false)->get();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
         $user->update($request->all());
         return $user;
     }
@@ -69,9 +69,8 @@ class StudentsController extends Controller
      */
     public function destroy($id)
     {
-        $user = User::find($id);
-        if($user == null) return "ok";
-        if(!$user->is_professor) return response()->json(['message' => 'Not a student']);
+        $user = User::whereId($id)->where('is_professor', false)->get();
+        if($user == null) return response()->json(['message' => 'Not a student']);
         User::destroy($id);
         return "ok";
     }

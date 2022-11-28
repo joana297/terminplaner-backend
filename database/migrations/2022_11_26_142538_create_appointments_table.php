@@ -22,7 +22,6 @@ return new class extends Migration
             $table->string("rejection_reason");
 
             $table->foreignId("timeslot_id")->constrained("timeslots")->onDelete("cascade");
-            $table->foreignId("organizer_id")->constrained("users")->onDelete("cascade");
             $table->foreignId("invitee_id")->constrained("users")->onDelete("cascade");
         });
     }

@@ -21,11 +21,6 @@ return new class extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->timestamps();
-            $table->boolean("email_notifications");
-            $table->string("faculty");
-            $table->boolean("is_professor"); //ture -> professor | false -> student
-            $table->boolean("needs_password_change");
-            $table->boolean("is_pending");
         });
     }
 
