@@ -18,6 +18,7 @@ class UserSeeder extends Seeder
         User::factory()
             ->count(50)
             ->hasTimeslots(10)
+            ->hasNotifications(5)
             ->create();
     }
 }

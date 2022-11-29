@@ -16,8 +16,8 @@ return new class extends Migration
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->string("title");
-            $table->string("text");
+            $table->text("title");
+            $table->text("text");
             $table->boolean("is_read");
 
             $table->foreignId("user_id")->constrained("users")->onDelete("cascade");
