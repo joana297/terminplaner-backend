@@ -26,10 +26,10 @@ class PostUserRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required',
-            'email' => 'required',
-            'password' => 'required',
-            'faculty' => 'required'
+            'name' => 'required|string|min:1|max:64',
+            'email' => 'required|email:rfc',
+            'password' => 'required|string|min:1',
+            'faculty' => 'required|string|min:1|max:64'
         ];
     }
 

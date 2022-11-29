@@ -8,6 +8,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Notification;
+use App\Models\Appointment;
 
 class User extends Authenticatable
 {
@@ -53,7 +54,7 @@ class User extends Authenticatable
     }
 
     public function appointments() {
-        return $this->belongsToMany(Appointments::class, 'appointments_users', 'attendee_id');
+        return $this->belongsToMany(Appointment::class, 'appointments_users', 'attendee_id');
     }
 
     public function notifications() {

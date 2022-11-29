@@ -9,6 +9,26 @@ class Appointment extends Model
 {
     use HasFactory;
 
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'from',
+        'to'
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'from' => 'datetime',
+        'to' => 'datetime'
+    ];
+
     public function timeslot() {
         return $this->belongsTo(Timeslot::class, 'timeslot_id');
     }

@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfessorsController;
 use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\TimeslotsController;
 use App\Http\Controllers\NotificationsController;
+use App\Http\Controllers\AppointmentsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,5 +28,5 @@ Route::apiResource('professors.timeslots', TimeslotsController::class);
 Route::apiResource('professors.notifications', NotificationsController::class);
 // Route::apiResource('professors.timeslots.appointments', AppointmentsController::class); TODO: ?
 Route::apiResource('students', StudentsController::class);
-// Route::apiResource('students.appointments', AppointmentsController::class);
+Route::apiResource('students.appointments', AppointmentsController::class);
 Route::apiResource('students.notifications', NotificationsController::class);

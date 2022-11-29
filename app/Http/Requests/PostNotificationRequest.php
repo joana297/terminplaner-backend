@@ -26,8 +26,8 @@ class PostNotificationRequest extends FormRequest
     public function rules()
     {
         return [
-            'title' => 'required',
-            'text' => 'required'
+            'title' => 'required|string|min:1|max:256',
+            'text' => 'required|string|min:1|max:1024'
         ];
     }
 

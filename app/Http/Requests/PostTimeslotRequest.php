@@ -26,10 +26,10 @@ class PostTimeslotRequest extends FormRequest
     public function rules()
     {
         return [
-            'from' => 'required',
-            'to' => 'required',
-            'room' => 'required',
-            'category' => 'required'
+            'from' => 'required|date',
+            'to' => 'required|date|after:from',
+            'room' => 'required|string|min:1|max:32',
+            'category' => 'required|string|min:1|max:64'
         ];
     }
 

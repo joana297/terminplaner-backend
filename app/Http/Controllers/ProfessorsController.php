@@ -40,7 +40,7 @@ class ProfessorsController extends Controller
      */
     public function show($id)
     {
-        $user = User::whereId($id)->where('is_professor', true)->get();
+        $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         return $user;
     }
@@ -54,7 +54,7 @@ class ProfessorsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $user = User::whereId($id)->where('is_professor', true)->get();
+        $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         $user->update($request->all());
         return $user;
@@ -68,7 +68,7 @@ class ProfessorsController extends Controller
      */
     public function destroy($id)
     {
-        $user = User::whereId($id)->where('is_professor', true)->get();
+        $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         User::destroy($id);
         return "ok";

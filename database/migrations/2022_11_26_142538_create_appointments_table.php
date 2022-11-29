@@ -19,10 +19,10 @@ return new class extends Migration
             $table->timestamp("from");
             $table->timestamp("to");
             $table->boolean("is_accepted");
-            $table->string("rejection_reason");
+            $table->string("rejection_reason")->nullable();
 
             $table->foreignId("timeslot_id")->constrained("timeslots")->onDelete("cascade");
-            $table->foreignId("invitee_id")->constrained("users")->onDelete("cascade");
+            $table->foreignId("invitee_id")->nullable()->constrained("users")->onDelete("cascade");
         });
     }
 

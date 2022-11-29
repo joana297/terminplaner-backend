@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\User;
+use App\Models\Timeslot;
+use App\Models\Appointment;
+use App\Http\Requests\PostAppointmentRequest;
+
+class AppointmentsController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index($studentID)
+    {
+        $user = User::whereId($studentID)->where('is_professor', false)->first();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
+        return $user->appointments()->get();
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store($studentID, PostAppointmentRequest $request)
+    {
+        $user = User::whereId($studentID)->where('is_professor', false)->first();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
+
+        $timeslot = Timeslot::find($request->timeslot_id);
+        //if($timeslot == null) return response()->json(['message' => 'Not a timeslot'], 404);
+
+        // TODO: checks
+
+        $appointment = new Appointment();
+        $appointment->fill($request->all());
+        $appointment->is_accepted = false;
+        $appointment->rejection_reason = null;
+        $timeslot->appointments()->save($appointment);
+        $user->appointments()->attach($appointment);
+
+        return $appointment;
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($userID, $id)
+    {
+        $user = User::whereId($studentID)->where('is_professor', false)->first();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
+
+        $appointment = $user->appointments()->find($id);
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+        return $appointment;
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id)
+    {
+        $user = User::whereId($studentID)->where('is_professor', false)->first();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
+
+        $appointment = $user->appointments()->find($id);
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+
+        $appointment->fill($request->all());
+
+        // TODO: checks
+
+        $appointment->save();
+        return $appointment;
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy($id)
+    {
+        $user = User::whereId($studentID)->where('is_professor', false)->first();
+        if($user == null) return response()->json(['message' => 'Not a student'], 404);
+
+        $appointment = $user->appointments()->destroy($id);
+        return "ok";
+    }
+}
