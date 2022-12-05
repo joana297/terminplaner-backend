@@ -98,7 +98,7 @@ class AppointmentsController extends Controller
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
-        $appointment = $user->appointments()->destroy($id);
+        $user->appointments()->destroy($id);
         return "ok";
     }
 }

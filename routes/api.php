@@ -7,6 +7,7 @@ use App\Http\Controllers\StudentsController;
 use App\Http\Controllers\TimeslotsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\AppointmentsController;
+use App\Http\Controllers\TimeslotsAppointmentsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,8 +26,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::apiResource('professors', ProfessorsController::class);
 Route::apiResource('professors.timeslots', TimeslotsController::class);
+Route::apiResource('professors.timeslots.appointments', TimeslotsAppointmentsController::class);
 Route::apiResource('professors.notifications', NotificationsController::class);
-// Route::apiResource('professors.timeslots.appointments', AppointmentsController::class); TODO: ?
 Route::apiResource('students', StudentsController::class);
 Route::apiResource('students.appointments', AppointmentsController::class);
 Route::apiResource('students.notifications', NotificationsController::class);
+
+// Invite professor to appointment
+// Add attendee to appointment
