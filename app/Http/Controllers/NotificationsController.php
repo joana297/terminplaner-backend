@@ -79,8 +79,10 @@ class NotificationsController extends Controller
     {
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
+
         $not = $user->notifications()->whereId($id)->first();
         if($not == null) return "ok";
+        
         Notification::destroy($not->id);
         return "ok";
     }
