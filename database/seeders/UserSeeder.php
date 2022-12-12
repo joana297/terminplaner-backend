@@ -6,6 +6,8 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\Appointment;
+use Faker\Generator as Faker;
+use DateInterval;
 
 class UserSeeder extends Seeder
 {
@@ -14,8 +16,10 @@ class UserSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    public function run(Faker $faker)
     {
+        //$faker = new Faker();
+
         $profs = User::factory()
             ->count(50)
             ->state(['is_professor' => true])
@@ -34,12 +38,31 @@ class UserSeeder extends Seeder
                 $prof = $profs[rand(0, count($students) - 1)];
                 $slots = $prof->timeslots()->get();
                 $slot = $slots[rand(0, count($slots) - 1)];
-
+                
                 $a = new Appointment();
-                $a->from = $slot->from;
-                $a->to = $slot->to;
-                $a->is_accepted = true;
-                $a->rejection_reason = null;
+                $toclone = clone $slot->to;
+                
+                $toclone->sub(new DateInterval('PT0H10M'));
+                
+                $a->from = rand($slot->from->getTimestamp(), $toclone->getTimestamp()); //$faker->dateTimeBetween($slot->from->getTimestamp(), $toclone->getTimestamp());
+                $a->to = clone $a->from;
+                $a->to->add(new DateInterval("PT0H10M"));
+
+                
+                //$a->from = $slot->from;
+                //$a->to = $slot->to;
+                $isaccepted = (bool) rand(0,1);
+                if($isaccepted == false){
+                    if((bool) rand(0,1)){
+                        $a->rejection_reason = $faker->sentence();
+                    }else{
+                        $a->rejection_reason = null;
+                    }
+                }else{
+                    $a->rejection_reason = null;
+                }
+                $a->is_accepted = $isaccepted;
+                
                 $a->timeslot_id = $slot->id;
                 $s->appointments()->save($a);
                 $slot->appointments()->save($a);

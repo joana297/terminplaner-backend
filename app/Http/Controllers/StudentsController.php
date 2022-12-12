@@ -26,6 +26,7 @@ class StudentsController extends Controller
      */
     public function store(PostStudentRequest $request)
     {
+        //TODO check Hofschul-email
         $user = new User();
         $user->fill($request->all());
         $user->is_pending = true;

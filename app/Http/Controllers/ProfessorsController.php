@@ -26,6 +26,7 @@ class ProfessorsController extends Controller
      */
     public function store(Request $request)
     {
+        //TODO check Hofschul-email
         $user = new User();
         $user->fill($request->all());
         $user->requires_password_change = true;
