@@ -24,12 +24,14 @@ class StudentsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(PostStudentRequest $request)
+    public function store(PostUserRequest $request)
     {
-        //TODO check Hofschul-email
         $user = new User();
         $user->fill($request->all());
         $user->is_pending = true;
+        $user->is_professor = false;
+        $user->email_notifications = false;
+        $user->needs_password_change = false;
         // TODO: send verification email
         return $user;
     }

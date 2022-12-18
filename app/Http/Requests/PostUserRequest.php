@@ -26,9 +26,9 @@ class PostUserRequest extends FormRequest
     public function rules()
     {
         return [
-            'name' => 'required|string|min:1|max:64',
-            'email' => 'required|email:rfc',
-            'password' => 'required|string|min:1',
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users|ends_with:@hof-university.de',
+            'password' => 'required|string|min:8',
             'faculty' => 'required|string|min:1|max:64'
         ];
     }

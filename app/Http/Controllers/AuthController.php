@@ -13,7 +13,7 @@ class AuthController extends Controller
     public function register(Request $request) {
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => 'required|string|email|max:255|unique:users|ends_with:@hof-university.de',
             'password' => 'required|string|min:8',
             'faculty' => 'required|string|min:1|max:64'
         ]);
