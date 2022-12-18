@@ -23,6 +23,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'email_notifications',
+        'is_professor',
+        'needs_password_change',
+        'is_pending',
+        'faculty'
     ];
 
     /**

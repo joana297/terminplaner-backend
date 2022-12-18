@@ -22,8 +22,7 @@ class AuthController extends Controller
         }
 
         $validated = $validator->validated();
-        $user = new User();
-        $user->fill([
+        $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
