@@ -8,6 +8,7 @@ use App\Http\Controllers\TimeslotsController;
 use App\Http\Controllers\NotificationsController;
 use App\Http\Controllers\AppointmentsController;
 use App\Http\Controllers\TimeslotsAppointmentsController;
+use App\Http\Controllers\AuthController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,8 @@ Route::apiResource('professors.notifications', NotificationsController::class);
 Route::apiResource('students', StudentsController::class);
 Route::apiResource('students.appointments', AppointmentsController::class);
 Route::apiResource('students.notifications', NotificationsController::class);
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
 
-// Invite professor to appointment
-// Add attendee to appointment
+// TODO Invite professor to appointment
+// TODO Add attendee to appointment

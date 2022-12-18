@@ -1,0 +1,62 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;#
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    public function register(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8',
+            'faculty' => 'required|string|min:1|max:64'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+        $user = new User();
+        $user->fill([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+            'faculty' => $validated['faculty'],
+            'email_notifications' => false,
+            'is_professor' => false,
+            'is_pending' => true,
+            'needs_password_change' => false
+        ]);
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+        ]);
+    }
+
+    public function login(Request $request){
+        if(!Auth::attempt($request->only('email', 'password'))){
+            return response()->json([ 'message' => 'Invalid login' ], 401);
+        }
+
+        $user = User::where('email', $request['email'])->firstOrFail();
+        if($user->is_pending == true){
+            return response()->json([ 'message' => 'Pending user' ], 403);
+        }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        return response()->json([
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+        ]);
+    }
+}
