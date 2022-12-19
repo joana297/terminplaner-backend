@@ -30,6 +30,7 @@ class TimeslotsController extends Controller
      */
     public function store($profID, PostTimeslotRequest $request)
     {
+        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($profID);
         if($user == null || !$user->is_professor) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -68,6 +69,7 @@ class TimeslotsController extends Controller
      */
     public function update($profID, Request $request, $id)
     {
+        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($profID);
         if($user == null || !$user->is_professor) return response()->json(['message' => 'Not a professor'], 404);
         $slot = $user->timeslots()->whereId($id)->first();
@@ -91,6 +93,7 @@ class TimeslotsController extends Controller
      */
     public function destroy($profID, $id)
     {
+        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($profID);
         if($user == null || !$user->is_professor) return response()->json(['message' => 'Not a professor'], 404);
         $slot = $user->timeslots()->whereId($id)->first();

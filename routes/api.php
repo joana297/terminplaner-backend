@@ -25,15 +25,20 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::apiResource('professors', ProfessorsController::class);
-Route::apiResource('professors.timeslots', TimeslotsController::class);
-Route::apiResource('professors.timeslots.appointments', TimeslotsAppointmentsController::class);
-Route::apiResource('professors.notifications', NotificationsController::class);
-Route::apiResource('students', StudentsController::class);
-Route::apiResource('students.appointments', AppointmentsController::class);
-Route::apiResource('students.notifications', NotificationsController::class);
+Route::middleware('auth:sanctum')->apiResource('professors', ProfessorsController::class);
+Route::middleware('auth:sanctum')->apiResource('professors.timeslots', TimeslotsController::class);
+Route::middleware('auth:sanctum')->apiResource('professors.timeslots.appointments', TimeslotsAppointmentsController::class);
+Route::middleware('auth:sanctum')->apiResource('professors.notifications', NotificationsController::class);
+Route::middleware('auth:sanctum')->apiResource('students', StudentsController::class);
+Route::middleware('auth:sanctum')->apiResource('students.appointments', AppointmentsController::class);
+Route::middleware('auth:sanctum')->apiResource('students.notifications', NotificationsController::class);
+// public function leave($profID, $timeslotID, Request $request, $id){
+Route::middleware('auth:sanctum')->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/leave', [TimeslotsAppointmentsController::class, 'leave']);
+Route::middleware('auth:sanctum')->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/invite', [TimeslotsAppointmentsController::class, 'invite']);
+Route::middleware('auth:sanctum')->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/add', [TimeslotsAppointmentsController::class, 'add']); //add Attendee
+
+
+//Route::middleware(’auth:sanctum’)−>post(’/user’, [UserController::class, ’user’]);
+
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-
-// TODO Invite professor to appointment
-// TODO Add attendee to appointment

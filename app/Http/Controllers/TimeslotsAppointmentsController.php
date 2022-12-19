@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Timeslot;
 use App\Models\User;
 use App\Http\Requests\PostTimeslotsAppointmentRequest;
+use Illuminate\Support\Facades\Validator;#
 
 class TimeslotsAppointmentsController extends Controller
 {
@@ -33,6 +34,7 @@ class TimeslotsAppointmentsController extends Controller
      */
     public function store($profID, $timeslotID, PostTimeslotsAppointmentRequest $request)
     {
+        if(Auth::user()->is_professor != true) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -83,11 +85,104 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
+        if(Auth::id() != $profID && $appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+
         $appointment->fill($request->all());
 
         // TODO: checks
 
         $appointment->save();
+        return $appointment;
+    }
+
+    public function leave($profID, $timeslotID, Request $request, $id){
+        $user = User::whereId($profID)->where('is_professor', true)->first();
+        if($user == null) return response()->json(['message' => 'Not a professor'], 404);
+
+        $slot = $user->timeslots()->whereId($timeslotID)->first();
+        if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
+
+        $appointment = $slot->appointments()->whereId($id)->first();
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+
+        if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+
+        $appointment->users()->whereId(Auth::id())->delete(); //fill($request->all());
+
+        //$appointment->save();
+
+        if($appointment->users()->count() == 0){
+            Appointment::destroy($appointment->id);
+            return response()->json(['message' => 'Deleted'], 200);
+        }
+
+        return $appointment;
+    }
+
+    public function invite($profID, $timeslotID, Request $request, $id){
+        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
+        $validator = Validator::make($request->all(), [
+            'invitee' => 'required|exists:users'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+
+
+        $user = User::whereId($profID)->where('is_professor', true)->first();
+        if($user == null) return response()->json(['message' => 'Not a professor'], 404);
+
+        $slot = $user->timeslots()->whereId($timeslotID)->first();
+        if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
+
+        $appointment = $slot->appointments()->whereId($id)->first();
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+
+        $invitee = User::whereId($validated->invitee)->where('is_professor', true);
+        if($invitee == null) return response()->json(['message' => 'invitee not a professor'], 400);
+
+        $invitee->getInvitations()->attach($appointment);
+
+        //$appointment->save();
+
+        return $appointment;
+    }
+
+    public function add($profID, $timeslotID, Request $request, $id){
+        if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+
+
+        $validator = Validator::make($request->all(), [
+            'attendee' => 'required|exists:users'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+
+
+
+        $user = User::whereId($profID)->where('is_professor', true)->first();
+        if($user == null) return response()->json(['message' => 'Not a professor'], 404);
+
+        $slot = $user->timeslots()->whereId($timeslotID)->first();
+        if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
+
+        $appointment = $slot->appointments()->whereId($id)->first();
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+
+        if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+
+        $attendee = User::whereId($validated->attendee)->where('is_professor', false);
+        if($attendee == null) return response()->json(['message' => 'attendee is not a student'], 400);
+
+        $attendee->appointments()->attach($appointment);
+
         return $appointment;
     }
 
@@ -99,6 +194,7 @@ class TimeslotsAppointmentsController extends Controller
      */
     public function destroy($profID, $timeslotID, $id)
     {
+        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 

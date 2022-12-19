@@ -16,6 +16,7 @@ class NotificationsController extends Controller
      */
     public function index($userID)
     {
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
         return $user->notifications()->get();
@@ -29,6 +30,7 @@ class NotificationsController extends Controller
      */
     public function store($userID, PostNotificationRequest $request)
     {
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
 
@@ -47,6 +49,7 @@ class NotificationsController extends Controller
      */
     public function show($userID, $id)
     {
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
         return $user->notifications()->whereId($id)->first();
@@ -61,6 +64,7 @@ class NotificationsController extends Controller
      */
     public function update($userID, Request $request, $id)
     {
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
         $not = $user->notifications()->whereId($id)->first();
@@ -77,6 +81,7 @@ class NotificationsController extends Controller
      */
     public function destroy($userID, $id)
     {
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($userID);
         if($user == null) return response()->json(['message' => 'Not a user'], 404);
 

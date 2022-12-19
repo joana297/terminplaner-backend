@@ -7,6 +7,7 @@ use App\Models\User;
 use App\Models\Timeslot;
 use App\Models\Appointment;
 use App\Http\Requests\PostAppointmentRequest;
+use Illuminate\Support\Facades\Auth;
 
 class AppointmentsController extends Controller
 {
@@ -17,6 +18,7 @@ class AppointmentsController extends Controller
      */
     public function index($studentID)
     {
+        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
         return $user->appointments()->get();
@@ -30,6 +32,7 @@ class AppointmentsController extends Controller
      */
     public function store($studentID, PostAppointmentRequest $request)
     {
+        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
@@ -56,6 +59,7 @@ class AppointmentsController extends Controller
      */
     public function show($userID, $id)
     {
+        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
@@ -73,6 +77,7 @@ class AppointmentsController extends Controller
      */
     public function update(Request $request, $id)
     {
+        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
@@ -95,6 +100,7 @@ class AppointmentsController extends Controller
      */
     public function destroy($id)
     {
+        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
