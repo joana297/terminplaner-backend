@@ -17,7 +17,7 @@ class StudentsController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->is_admin) return response()->json(['message', 'Unauthorized'], 403);
+        if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         return User::where('is_professor', false)->get();
     }
 
@@ -29,7 +29,7 @@ class StudentsController extends Controller
      */
     public function store(PostUserRequest $request)
     {
-        if(!Auth::user()->is_admin) return response()->json(['message', 'Unauthorized'], 403);
+        if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = new User();
         $user->fill($request->all());
         $user->is_pending = true;
