@@ -34,12 +34,7 @@ class AuthController extends Controller
             'needs_password_change' => false
         ]);
 
-        $token = $user->createToken('auth_token')->plainTextToken;
-
-        return response()->json([
-            'access_token' => $token,
-            'token_type' => 'Bearer',
-        ]);
+        return "ok";
     }
 
     public function login(Request $request){
@@ -52,11 +47,19 @@ class AuthController extends Controller
             return response()->json([ 'message' => 'Pending user' ], 403);
         }
 
+        $roles = [];
+        if($user->is_professor) {
+            $roles[] = "professor";
+        }else {
+            $roles[] = "student";
+        }
+
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
             'access_token' => $token,
             'token_type' => 'Bearer',
+            'roles' => $roles,
         ]);
     }
 }
