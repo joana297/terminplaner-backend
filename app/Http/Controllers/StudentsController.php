@@ -17,6 +17,7 @@ class StudentsController extends Controller
      */
     public function index()
     {
+        //TODO do not send all users, rather add a "search query" parameter, where only a portion will be added
         if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         return User::where('is_professor', false)->get();
     }

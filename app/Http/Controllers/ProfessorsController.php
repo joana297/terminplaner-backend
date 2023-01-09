@@ -17,6 +17,7 @@ class ProfessorsController extends Controller
      */
     public function index()
     {
+        //TODO do not send all users, rather add a "search query" parameter, where only a portion will be added
         return User::where('is_professor', true)->get();
     }
 
