@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Models\User;
 use App\Http\Requests\PostUserRequest;
+use Illuminate\Support\Facades\Auth;
 
 class ProfessorsController extends Controller
 {

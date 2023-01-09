@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Notification;
 use App\Http\Requests\PostNotificationRequest;
+use Illuminate\Support\Facades\Auth;
 
 class NotificationsController extends Controller
 {
@@ -87,7 +88,7 @@ class NotificationsController extends Controller
 
         $not = $user->notifications()->whereId($id)->first();
         if($not == null) return "ok";
-        
+
         Notification::destroy($not->id);
         return "ok";
     }

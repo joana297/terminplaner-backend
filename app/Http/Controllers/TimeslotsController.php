@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Timeslot;
 use App\Http\Requests\PostTimeslotRequest;
+use Illuminate\Support\Facades\Auth;
 
 class TimeslotsController extends Controller
 {

@@ -6,7 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Timeslot;
 use App\Models\User;
 use App\Http\Requests\PostTimeslotsAppointmentRequest;
-use Illuminate\Support\Facades\Validator;#
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class TimeslotsAppointmentsController extends Controller
 {
