@@ -27,7 +27,7 @@ class ProfessorsController extends Controller
      */
     public function store(PostUserRequest $request)
     {
-        //TODO admin only
+        if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = new User();
         $user->fill($request->all());
         $user->is_professor = false;
@@ -60,8 +60,7 @@ class ProfessorsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //TODO only Professor and only admin
-        if(Auth::id() != $id) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         $user->update($request->all());
@@ -76,7 +75,7 @@ class ProfessorsController extends Controller
      */
     public function destroy($id)
     {
-        //TODO admin only
+        if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         User::destroy($id);

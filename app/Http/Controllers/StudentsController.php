@@ -16,7 +16,7 @@ class StudentsController extends Controller
      */
     public function index()
     {
-        //TODO admin only
+        if(!Auth::user()->is_admin) return response()->json(['message', 'Unauthorized'], 403);
         return User::where('is_professor', false)->get();
     }
 
@@ -28,7 +28,7 @@ class StudentsController extends Controller
      */
     public function store(PostUserRequest $request)
     {
-        //TODO admin only
+        if(!Auth::user()->is_admin) return response()->json(['message', 'Unauthorized'], 403);
         $user = new User();
         $user->fill($request->all());
         $user->is_pending = true;
@@ -47,7 +47,7 @@ class StudentsController extends Controller
      */
     public function show($id)
     {
-        if(Auth::id() != $id) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
         return $user;
@@ -62,7 +62,7 @@ class StudentsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        if(Auth::id() != $id) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
         $user->update($request->all());
@@ -77,7 +77,7 @@ class StudentsController extends Controller
      */
     public function destroy($id)
     {
-        if(Auth::id() != $id) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student']);
         User::destroy($id);

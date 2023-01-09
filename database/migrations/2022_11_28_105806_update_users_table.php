@@ -19,6 +19,7 @@ return new class extends Migration
             $table->boolean("is_professor"); //ture -> professor | false -> student
             $table->boolean("needs_password_change");
             $table->boolean("is_pending");
+            $table->boolean("is_admin");
         });
     }
 
@@ -35,6 +36,7 @@ return new class extends Migration
             $table->dropColumn("is_professor"); //ture -> professor | false -> student
             $table->dropColumn("needs_password_change");
             $table->dropColumn("is_pending");
+            $table->dropColumn("is_admin");
         });
     }
 };
