@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Validator;#
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
+use App\Mail\NotificationMail;
+use Illuminate\Support\Facades\Mail;
 
 class AuthController extends Controller
 {
@@ -31,8 +33,11 @@ class AuthController extends Controller
             'email_notifications' => false,
             'is_professor' => false,
             'is_pending' => true,
-            'needs_password_change' => false
+            'needs_password_change' => false,
+            'is_admin' => false
         ]);
+
+        Mail::to($user)->send(new NotificationMail());
 
         return "ok";
     }
