@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Auth;
 use App\Mail\NotificationMail;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Auth\Events\Registered;
 
 class AuthController extends Controller
 {
@@ -37,9 +38,28 @@ class AuthController extends Controller
             'is_admin' => false
         ]);
 
-        Mail::to($user)->send(new NotificationMail());
+        //Mail::to($user)->send(new NotificationMail());
 
-        return "ok";
+        $roles = [];
+        if($user->is_professor) {
+            $roles[] = "professor";
+        }else {
+            $roles[] = "student";
+        }
+
+        if($user->is_admin) {
+            $roles[] = "admin";
+        }
+
+        $token = $user->createToken('auth_token')->plainTextToken;
+
+        event(new Registered($user));
+
+        return response()->json([
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+            'roles' => $roles,
+        ]);
     }
 
     public function login(Request $request){
@@ -48,15 +68,16 @@ class AuthController extends Controller
         }
 
         $user = User::where('email', $request['email'])->firstOrFail();
-        if($user->is_pending == true){
-            return response()->json([ 'message' => 'Pending user' ], 403);
-        }
 
         $roles = [];
         if($user->is_professor) {
             $roles[] = "professor";
         }else {
             $roles[] = "student";
+        }
+
+        if($user->is_admin) {
+            $roles[] = "admin";
         }
 
         $token = $user->createToken('auth_token')->plainTextToken;
