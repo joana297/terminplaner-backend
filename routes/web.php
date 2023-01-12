@@ -25,7 +25,7 @@ Route::get('/email/verify', function () {
 
 // TODO: Fix email verification link
 // sends a link to the frontend, where the backend link is encoded within another frontend link.
-//The frontend needs to call this link with the "Accept:application/json"
+//The frontend needs to call this link with the "Accept:application/json" and "Authorization: Bearer TOKEN"
 Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
     return redirect('/');
