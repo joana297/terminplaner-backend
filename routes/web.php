@@ -20,7 +20,7 @@ Route::get('/', function () {
 });
 
 Route::get('/email/verify', function () {
-    return view('auth.verify-email');
+    return "You need to verify your email!";
 })->middleware('auth:sanctum')->name('verification.notice');
 
 // TODO: Fix email verification link
