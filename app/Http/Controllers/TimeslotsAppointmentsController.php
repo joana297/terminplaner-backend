@@ -46,7 +46,7 @@ class TimeslotsAppointmentsController extends Controller
         $appointment->fill($request->all());
         $appointment->is_accepted = false;
         $appointment->rejection_reason = null;
-        $timeslot->appointments()->save($appointment);
+        $slot->appointments()->save($appointment);
     }
 
     /**
@@ -153,9 +153,6 @@ class TimeslotsAppointmentsController extends Controller
     }
 
     public function add($profID, $timeslotID, Request $request, $id){
-        if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
-
-
         $validator = Validator::make($request->all(), [
             'attendee' => 'required|exists:users'
         ]);
@@ -165,8 +162,6 @@ class TimeslotsAppointmentsController extends Controller
         }
 
         $validated = $validator->validated();
-
-
 
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);

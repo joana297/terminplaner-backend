@@ -57,7 +57,7 @@ class AppointmentsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($userID, $id)
+    public function show($studentID, $id)
     {
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
@@ -75,7 +75,7 @@ class AppointmentsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update($studentID, Request $request, $id)
     {
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
@@ -98,7 +98,7 @@ class AppointmentsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy($studentID, $id)
     {
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
