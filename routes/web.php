@@ -24,6 +24,8 @@ Route::get('/email/verify', function () {
 })->middleware('auth:sanctum')->name('verification.notice');
 
 // TODO: Fix email verification link
+// sends a link to the frontend, where the backend link is encoded within another frontend link.
+//The frontend needs to call this link with the "Accept:application/json"
 Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
     return redirect('/');
