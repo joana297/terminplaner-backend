@@ -20,9 +20,16 @@ class UserSeeder extends Seeder
     {
         //$faker = new Faker();
 
+        User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => true])
+            ->create();
+
         $profs = User::factory()
             ->count(50)
             ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
             ->hasTimeslots(10)
             ->hasNotifications(5)
             ->create();
@@ -30,6 +37,7 @@ class UserSeeder extends Seeder
         $students = User::factory()
             ->count(50)
             ->state(['is_professor' => false])
+            ->state(['is_admin' => false])
             ->hasNotifications(5)
             ->create();
 
