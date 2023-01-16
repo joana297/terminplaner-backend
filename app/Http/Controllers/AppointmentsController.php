@@ -37,9 +37,9 @@ class AppointmentsController extends Controller
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
 
         $timeslot = Timeslot::find($request->timeslot_id);
-        //if($timeslot == null) return response()->json(['message' => 'Not a timeslot'], 404);
+        if($timeslot == null) return response()->json(['message' => 'Not a timeslot'], 404);
 
-        // TODO: checks
+        // TODO: checks: verify, that the timestamp is within a valid timeslot
 
         $appointment = new Appointment();
         $appointment->fill($request->all());
@@ -86,7 +86,7 @@ class AppointmentsController extends Controller
 
         $appointment->fill($request->all());
 
-        // TODO: checks
+        // TODO: checks: verify, that the timestamp is within a valid timeslot
 
         $appointment->save();
         return $appointment;
