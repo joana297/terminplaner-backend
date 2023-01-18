@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\User;
-use App\Http\Requests\PostUserRequest;
+use App\Http\Requests\PostStudentRequest;
 use Illuminate\Support\Facades\Auth;
 
 class StudentsController extends Controller
@@ -28,15 +28,17 @@ class StudentsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(PostUserRequest $request)
+    public function store(PostStudentRequest $request)
     {
         if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = new User();
         $user->fill($request->all());
+        $user->is_admin = false;
         $user->is_pending = true;
         $user->is_professor = false;
         $user->email_notifications = false;
         $user->needs_password_change = false;
+        $user->save();
         // TODO: send verification email
         return $user;
     }

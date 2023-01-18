@@ -2,11 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ProfessorCreatedMail;
 use Illuminate\Http\Request;
 
 use App\Models\User;
-use App\Http\Requests\PostUserRequest;
+use App\Http\Requests\PostProfessorRequest;
 use Illuminate\Support\Facades\Auth;
+use Faker\Generator as Faker;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 
 class ProfessorsController extends Controller
 {
@@ -27,15 +31,24 @@ class ProfessorsController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(PostUserRequest $request)
+    public function store(PostProfessorRequest $request)
     {
         if(!Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = new User();
         $user->fill($request->all());
-        $user->is_professor = false;
+        $user->is_admin = false;
+        $user->is_professor = true;
         $user->is_pending = false;
         $user->email_notifications = false;
         $user->needs_password_change = true;
+
+        $fake = \Faker\Factory::create('en');
+        $password = $fake->password(8,24);
+        $user->password = Hash::make($password);
+        $user->save();
+
+        Mail::to($user)->send(new ProfessorCreatedMail($user, $password));
+
         // TODO: send verification email
         return $user;
     }
@@ -66,6 +79,7 @@ class ProfessorsController extends Controller
         $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
         $user->update($request->all());
+
         return $user;
     }
 
