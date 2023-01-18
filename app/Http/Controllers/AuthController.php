@@ -1,5 +1,7 @@
 <?php
 
+//TODO Passwort ändern Methode
+
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;

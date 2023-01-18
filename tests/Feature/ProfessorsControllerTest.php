@@ -86,4 +86,81 @@ class ProfessorsControllerTest extends TestCase
         $this->assertEquals(true, $createdProf['needs_password_change']);
     }
 
+    function test_show(){
+        User::where(['is_professor' => true])->delete();
+
+        $currentUser = User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->hasTimeslots(10)
+            ->hasNotifications(5)
+            ->create()[0];
+
+        $prof = array(
+            'name' => $currentUser->name,
+            'email' => $currentUser->email,
+            'faculty' => $currentUser->faculty,
+        );
+
+        $response = $this->actingAs($this->tempUser)->get('/api/professors/'.$currentUser->id);
+
+        $response->assertJson($prof);
+
+        $response->assertStatus(200);
+
+        User::where(['is_professor' => true])->delete();
+    }
+
+    function test_destroy(){
+
+        User::where(['is_professor' => true])->delete();
+
+        $currentUser = User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->hasTimeslots(10)
+            ->hasNotifications(5)
+            ->create()[0];
+
+        $response = $this->actingAs($this->tempAdmin)->delete('/api/professors/'.$currentUser->id);
+
+        $response->assertStatus(200);
+
+        $this->assertNull(User::whereId($currentUser->id)->first());
+
+        User::where(['is_professor' => true])->delete();
+    }
+
+    function test_update(){
+
+        User::where(['is_professor' => true])->delete();
+
+        $currentUser = User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->hasTimeslots(10)
+            ->hasNotifications(5)
+            ->create()[0];
+
+        $prof = array(
+            'name' => "New Test Name",
+            'email' => "newtest@hof-university.de",
+            'faculty' => "notInformatik",
+        );
+
+        $response = $this->actingAs($this->tempAdmin)->put('/api/professors/'.$currentUser->id, $prof);
+
+        $response->assertStatus(200);
+
+        $response->assertJson($prof);
+        $this->assertEquals($prof["name"], User::whereId($currentUser->id)->first()->name);
+        $this->assertEquals($prof["email"], User::whereId($currentUser->id)->first()->email);
+        $this->assertEquals($prof["faculty"], User::whereId($currentUser->id)->first()->faculty);
+
+        User::where(['is_professor' => true])->delete();
+    }
+
 }
