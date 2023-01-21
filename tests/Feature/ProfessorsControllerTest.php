@@ -64,6 +64,23 @@ class ProfessorsControllerTest extends TestCase
         $response->assertStatus(200);
     }
 
+    public function test_index_unhappy()
+    {
+        User::where(['is_professor' => true])->delete();
+
+        User::factory()
+            ->count(5)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->hasTimeslots(10)
+            ->hasNotifications(5)
+            ->create();
+
+        $response = $this->withHeader("Accept", "application/json")->get('/api/professors');
+
+        $response->assertUnauthorized();
+    }
+
     function test_store() {
         User::where(['email' => 'test@hof-university.de'])->delete();
 
@@ -84,6 +101,56 @@ class ProfessorsControllerTest extends TestCase
         $this->assertNull($createdProf['email_verified_at']);
         $this->assertEquals(false, $createdProf['is_pending']);
         $this->assertEquals(true, $createdProf['needs_password_change']);
+    }
+
+    function test_store_unhappy1_invalid_email() {
+        User::where(['email' => 'test@not-hof-university.de'])->delete();
+        User::where(['is_professor' => true])->delete();
+
+        $prof = array(
+            'name' => 'Prof. Test',
+            'email' => 'test@not-hof-university.de',
+            'faculty' => 'Informatik',
+        );
+
+        $response = $this->actingAs($this->tempAdmin)->post('/api/professors', $prof);
+
+        $response->assertStatus(400);
+        $this->assertArrayHasKey("errors", $response);
+        $this->assertArrayNotHasKey('id', $response);
+
+        $createdProf = User::where('is_professor', true)->where("email", "test@not-hof-university.de")->first();
+        $this->assertNull($createdProf);
+    }
+
+    function test_store_unhappy2_same_mail_twice() {
+        User::where(['email' => 'test@hof-university.de'])->delete();
+        User::where(['is_professor' => true])->delete();
+
+        $prof = array(
+            'name' => 'Prof. Test',
+            'email' => 'test@hof-university.de',
+            'faculty' => 'Informatik',
+        );
+
+        //first registration
+        $response = $this->actingAs($this->tempAdmin)->post('/api/professors', $prof);
+
+        $response->assertStatus(201);
+        $this->assertArrayHasKey("id", $response);
+
+        $createdProf = User::where('is_professor', true)->where("email", "test@hof-university.de")->first();
+        $this->assertNotNull($createdProf);
+
+        //second registration
+        $response = $this->actingAs($this->tempAdmin)->post('/api/professors', $prof);
+
+        $response->assertStatus(400);
+        $this->assertArrayHasKey("errors", $response);
+        $this->assertArrayNotHasKey('id', $response);
+
+        $createdProf = User::where('is_professor', true)->where("email", "test@not-hof-university.de")->first();
+        $this->assertNull($createdProf);
     }
 
     function test_show(){
@@ -108,6 +175,19 @@ class ProfessorsControllerTest extends TestCase
         $response->assertJson($prof);
 
         $response->assertStatus(200);
+
+        User::where(['is_professor' => true])->delete();
+    }
+
+    function test_show_unhappy_invalid_id(){
+        User::where(['is_professor' => true])->delete();
+
+        $response = $this->actingAs($this->tempUser)->get('/api/professors/'.-1);
+
+        $this->assertArrayHasKey("message", $response);
+        $this->assertArrayNotHasKey("id", $response);
+
+        $response->assertStatus(404);
 
         User::where(['is_professor' => true])->delete();
     }
