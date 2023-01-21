@@ -90,4 +90,19 @@ class AuthController extends Controller
             'roles' => $roles,
         ]);
     }
+
+    public function changePassword(Request $request) {
+        $validator = Validator::make($request->all(), [
+            'password' => 'required|string|min:8'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+
+        Auth::user()->update(['password' => Hash::make($validated['password'])]);
+    }
+
 }
