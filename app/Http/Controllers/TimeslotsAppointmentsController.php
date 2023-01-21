@@ -48,6 +48,7 @@ class TimeslotsAppointmentsController extends Controller
         $appointment->is_accepted = false;
         $appointment->rejection_reason = null;
         $slot->appointments()->save($appointment);
+        return $appointment;
     }
 
     /**

@@ -51,7 +51,6 @@ class ProfessorsController extends Controller
 
         Mail::to($user)->send(new ProfessorCreatedMail($user, $password));
 
-        // TODO: send verification email
         return $user;
     }
 
