@@ -197,7 +197,7 @@ class TimeslotsAppointmentsController extends Controller
 
     public function accept($profID, $timeslotID, Request $request, $id) {
         // TODO
-        if(Auth::id() != $profID || !Auth::id()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $profID && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -209,7 +209,7 @@ class TimeslotsAppointmentsController extends Controller
 
     public function reject($profID, $timeslotID, Request $request, $id) {
         // TODO
-        if(Auth::id() != $profID || !Auth::id()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
+        if(Auth::id() != $profID && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
 
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
