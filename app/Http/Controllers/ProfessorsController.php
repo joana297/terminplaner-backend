@@ -1,6 +1,4 @@
 <?php
-//TODO professors müssen geprompted werden, ihr Passwort zu ändern
-//TODO professors können erst methoden aufrufen, wenn sie ihr passwort geändert haben
 
 namespace App\Http\Controllers;
 
