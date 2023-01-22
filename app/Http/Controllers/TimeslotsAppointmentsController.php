@@ -204,11 +204,26 @@ class TimeslotsAppointmentsController extends Controller
         $slot = $user->timeslots()->whereId($timeslotID)->first();
         if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
 
-        $slot->is_accepted = true;
+        $appointment = $slot->appointments()->whereId($id)->first();
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+
+        $appointment->is_accepted = true;
+
+        $appointment->save();
     }
 
     public function reject($profID, $timeslotID, Request $request, $id) {
-        // TODO
+        $validator = Validator::make($request->all(), [
+            'rejection_reason' => 'required|string|min:1|max:1024',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+
+
         if(Auth::id() != $profID && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
 
         $user = User::whereId($profID)->where('is_professor', true)->first();
@@ -217,8 +232,13 @@ class TimeslotsAppointmentsController extends Controller
         $slot = $user->timeslots()->whereId($timeslotID)->first();
         if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
 
-        $slot->is_accepted = false;
-        $slot->rejection_reason = "TODO: Reject Reason Here!";
+        $appointment = $slot->appointments()->whereId($id)->first();
+        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
+        
+        $appointment->is_accepted = false;
+        $appointment->rejection_reason = $validated["rejection_reason"];
+
+        $appointment->save();
     }
 
     /**
