@@ -39,7 +39,7 @@ class StudentsController extends Controller
         $user->email_notifications = false;
         $user->needs_password_change = false;
         $user->save();
-        // TODO: send verification email
+        $user->sendEmailVerificationNotification();
         return $user;
     }
 

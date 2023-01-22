@@ -22,7 +22,11 @@ use App\Http\Controllers\AuthController;
 */
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+    $user = $request->user();
+    $array = $user->toArray();
+    $array['is_pending'] = $user->is_pending;
+    $array['needs_password_change'] = $user->needs_password_change;
+    return $array;
 });
 
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors', ProfessorsController::class);

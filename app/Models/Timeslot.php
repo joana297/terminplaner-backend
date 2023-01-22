@@ -39,4 +39,20 @@ class Timeslot extends Model
     public function appointments() {
         return $this->hasMany(Appointment::class, 'timeslot_id');
     }
+
+    public function checkValid() {
+        if (
+            $this->from->second != 0 || $this->from->micro != 0
+            || $this->to->second != 0 || $this->to->micro != 0
+        )
+            return "Timestamp too precise";
+
+        if ($this->to->timestamp - $this->from->timestamp < 60 * 10)
+            return "Timeslot must be at least 10 minutes long";
+
+        if($this->from->minute % 5 != 0 || $this->to->minute % 5 != 0) return "From and to must be a multiple of 5 minutes";
+
+        return null;
+    }
+
 }

@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Appointment;
 use Faker\Generator as Faker;
 use DateInterval;
+use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
@@ -24,6 +25,8 @@ class UserSeeder extends Seeder
             ->count(1)
             ->state(['is_professor' => true])
             ->state(['is_admin' => true])
+            ->state(['email' => 'admin@hof-university.de'])
+            ->state(['password' => Hash::make('iamadmin')])
             ->create();
 
         $profs = User::factory()
@@ -46,17 +49,17 @@ class UserSeeder extends Seeder
                 $prof = $profs[rand(0, count($students) - 1)];
                 $slots = $prof->timeslots()->get();
                 $slot = $slots[rand(0, count($slots) - 1)];
-                
+
                 $a = new Appointment();
                 $toclone = clone $slot->to;
-                
+
                 $toclone->sub(new DateInterval('PT0H10M'));
-                
+
                 $a->from = rand($slot->from->getTimestamp(), $toclone->getTimestamp()); //$faker->dateTimeBetween($slot->from->getTimestamp(), $toclone->getTimestamp());
                 $a->to = clone $a->from;
                 $a->to->add(new DateInterval("PT0H10M"));
 
-                
+
                 //$a->from = $slot->from;
                 //$a->to = $slot->to;
                 $isaccepted = (bool) rand(0,1);
@@ -70,7 +73,7 @@ class UserSeeder extends Seeder
                     $a->rejection_reason = null;
                 }
                 $a->is_accepted = $isaccepted;
-                
+
                 $a->timeslot_id = $slot->id;
                 $s->appointments()->save($a);
                 $slot->appointments()->save($a);

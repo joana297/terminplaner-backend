@@ -36,7 +36,7 @@ class TimeslotsAppointmentsController extends Controller
      */
     public function store($profID, $timeslotID, PostTimeslotsAppointmentRequest $request)
     {
-        if(Auth::user()->is_professor != true) return response()->json(['message' => 'Unauthorized'], 403);
+        if(!Auth::user->is_admin && Auth::user()->is_professor) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -47,6 +47,12 @@ class TimeslotsAppointmentsController extends Controller
         $appointment->fill($request->all());
         $appointment->is_accepted = false;
         $appointment->rejection_reason = null;
+
+        $error = $appointment->checkValid($slot);
+        if ($error != null) {
+            return response()->json(['message' => $error], 400);
+        }
+
         $slot->appointments()->save($appointment);
         return $appointment;
     }
@@ -88,11 +94,16 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        if(Auth::id() != $profID && $appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+        $isProf = Auth::id() == $profID;
+        if(!$isProf && $appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
 
         $appointment->fill($request->all());
+        if(!$isProf) $appointment->is_accepted = false;
 
-        // TODO: checks
+        $error = $appointment->checkValid($slot);
+        if($error != null) {
+            return response()->json(['message' => $error], 400);
+        }
 
         $appointment->save();
         return $appointment;
@@ -182,6 +193,14 @@ class TimeslotsAppointmentsController extends Controller
         $attendee->appointments()->attach($appointment);
 
         return $appointment;
+    }
+
+    public function accept($profID, $timeslotID, Request $request, $id) {
+        // TODO
+    }
+
+    public function reject($profID, $timeslotID, Request $request, $id) {
+        // TODO
     }
 
     /**

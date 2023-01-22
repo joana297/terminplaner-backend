@@ -23,6 +23,10 @@ class PendingMiddleware
             return response()->json(['message' => 'Pending user'], 403);
         }
 
+        if($user->needs_password_change) {
+            return response()->json(['message' => 'Pending password change', 403]);
+        }
+
         return $next($request);
     }
 }
