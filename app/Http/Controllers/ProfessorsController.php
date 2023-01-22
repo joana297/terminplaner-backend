@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Faker\Generator as Faker;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Validator;#
 
 class ProfessorsController extends Controller
 {
@@ -74,6 +75,17 @@ class ProfessorsController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $validator = Validator::make($request->all(), [
+            'name' => 'string|max:255',
+            'email' => 'string|email|max:255|unique:users|ends_with:@hof-university.de',
+            'password' => 'string|min:8',
+            'faculty' => 'string|min:1|max:64'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
         if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
