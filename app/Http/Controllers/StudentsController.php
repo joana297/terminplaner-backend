@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Http\Requests\PostStudentRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;#
 
 class StudentsController extends Controller
 {
@@ -66,10 +67,22 @@ class StudentsController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $validator = Validator::make($request->all(), [
+            'name' => 'string|max:255',
+            'email' => 'string|email|max:255|unique:users|ends_with:@hof-university.de',
+            'password' => 'string|min:8',
+            'faculty' => 'string|min:1|max:64'
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
         if(Auth::id() != $id && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($id)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
         $user->update($request->all());
+
         return $user;
     }
 
