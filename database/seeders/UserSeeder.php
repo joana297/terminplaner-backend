@@ -33,8 +33,8 @@ class UserSeeder extends Seeder
             ->count(1)
             ->state(['is_professor' => true])
             ->state(['is_admin' => false])
-            ->state(['email' => 'dozent@hof-university.de'])
-            ->state(['password' => Hash::make('iamdozent')])
+            ->state(['email' => 'professor@hof-university.de'])
+            ->state(['password' => Hash::make('iamprofessor')])
             ->hasTimeslots(10)
             ->hasNotifications(5)
             ->create();
