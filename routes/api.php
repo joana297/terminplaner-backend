@@ -29,6 +29,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $array;
 });
 
+//TODO check that professor verified his email
+
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors', ProfessorsController::class);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors.timeslots', TimeslotsController::class);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors.timeslots.appointments', TimeslotsAppointmentsController::class);
