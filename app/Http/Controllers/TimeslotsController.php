@@ -38,9 +38,14 @@ class TimeslotsController extends Controller
         $slot = new Timeslot();
         $slot->fill($request->all());
 
-        if($slot->from->getTimestamp() > $slot->to->getTimestamp()) {
-            return response()->json(['message' => 'To is before from'], 400);
+        $slotError = $slot->checkValid();
+        if($slotError != null){
+            return response()->json(['message' => $slotError], 400);
         }
+
+        #if($slot->from->getTimestamp() > $slot->to->getTimestamp()) {
+        #    return response()->json(['message' => 'To is before from'], 400);
+        #}
 
         $user->timeslots()->save($slot);
         return $slot;
@@ -78,9 +83,14 @@ class TimeslotsController extends Controller
 
         $slot->fill($request->all());
 
-        if($slot->from->getTimestamp() > $slot->to->getTimestamp()) {
-            return response()->json(['message' => 'To is before from'], 400);
+        $slotError = $slot->checkValid();
+        if($slotError != null){
+            return response()->json(['message' => $slotError], 400);
         }
+
+        #if($slot->from->getTimestamp() > $slot->to->getTimestamp()) {
+        #    return response()->json(['message' => 'To is before from'], 400);
+        #}
 
         $slot->save();
         return $slot;

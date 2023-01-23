@@ -36,7 +36,7 @@ class TimeslotsAppointmentsController extends Controller
      */
     public function store($profID, $timeslotID, PostTimeslotsAppointmentRequest $request)
     {
-        if(!Auth::user->is_admin && Auth::user()->is_professor) return response()->json(['message' => 'Unauthorized'], 403);
+        if(!Auth::user()->is_admin && Auth::user()->is_professor) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -155,7 +155,7 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        $invitee = User::whereId($validated->invitee)->where('is_professor', true);
+        $invitee = User::whereId($validated["invitee"])->where('is_professor', true);
         if($invitee == null) return response()->json(['message' => 'invitee not a professor'], 400);
 
         $invitee->getInvitations()->attach($appointment);
@@ -187,7 +187,7 @@ class TimeslotsAppointmentsController extends Controller
 
         if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
 
-        $attendee = User::whereId($validated->attendee)->where('is_professor', false);
+        $attendee = User::whereId($validated["attendee"])->where('is_professor', false);
         if($attendee == null) return response()->json(['message' => 'attendee is not a student'], 400);
 
         $attendee->appointments()->attach($appointment);
@@ -196,7 +196,6 @@ class TimeslotsAppointmentsController extends Controller
     }
 
     public function accept($profID, $timeslotID, Request $request, $id) {
-        // TODO
         if(Auth::id() != $profID && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
