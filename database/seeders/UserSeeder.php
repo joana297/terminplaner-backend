@@ -29,6 +29,25 @@ class UserSeeder extends Seeder
             ->state(['password' => Hash::make('iamadmin')])
             ->create();
 
+        User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->state(['email' => 'dozent@hof-university.de'])
+            ->state(['password' => Hash::make('iamdozent')])
+            ->hasTimeslots(10)
+            ->hasNotifications(5)
+            ->create();
+
+        User::factory()
+            ->count(1)
+            ->state(['is_professor' => false])
+            ->state(['is_admin' => false])
+            ->state(['email' => 'student@hof-university.de'])
+            ->state(['password' => Hash::make('iamstudent')])
+            ->hasNotifications(5)
+            ->create();
+
         $profs = User::factory()
             ->count(50)
             ->state(['is_professor' => true])
