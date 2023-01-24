@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -13,14 +14,20 @@ class NotificationMail extends Mailable
 {
     use Queueable, SerializesModels;
 
+    private $user;
+    private $title;
+    private $text;
+
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct(User $user, string $title, string $text)
     {
-        //
+        $this->user = $user;
+        $this->title = $title;
+        $this->text = $text;
     }
 
     /**
@@ -31,7 +38,7 @@ class NotificationMail extends Mailable
     public function envelope()
     {
         return new Envelope(
-            subject: 'Notification Mail',
+            subject: 'Benachrichtigung auf dem Terminplaner',
         );
     }
 
@@ -43,7 +50,8 @@ class NotificationMail extends Mailable
     public function content()
     {
         return new Content(
-            view: 'welcome'
+            view: 'notification',
+            with: ['user' => $this->user, 'title' => $this->title, 'text' => $this->text],
         );
     }
 
@@ -56,8 +64,4 @@ class NotificationMail extends Mailable
     {
         return [];
     }
-
-    /*public function build() {
-        return $this->view('welcome');
-    }*/
 }

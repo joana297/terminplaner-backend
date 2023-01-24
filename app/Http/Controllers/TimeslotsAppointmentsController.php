@@ -37,6 +37,9 @@ class TimeslotsAppointmentsController extends Controller
     public function store($profID, $timeslotID, PostTimeslotsAppointmentRequest $request)
     {
         if(!Auth::user()->is_admin && Auth::user()->is_professor) return response()->json(['message' => 'Unauthorized'], 403);
+
+        $attendee = Auth::user();
+
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -54,6 +57,10 @@ class TimeslotsAppointmentsController extends Controller
         }
 
         $slot->appointments()->save($appointment);
+        $attendee->appointments()->attach($appointment);
+
+        $user->sendNotification("Termin erstellt", "Es wurde ein neuer Termin von $attendee->name erstellt");
+
         return $appointment;
     }
 
@@ -106,6 +113,16 @@ class TimeslotsAppointmentsController extends Controller
         }
 
         $appointment->save();
+
+        if($isProf) {
+            foreach($appointment->users() as $attendee) {
+                $attendee->sendNotification("Termin geändert", "Es wurde gab eine Änderung am Termin bei $user->name");
+            }
+        }else {
+            $attendee = Auth::user();
+            $user->sendNotification("Terminänderung angefordert", "Es wurde eine Änderung am Termin von $attendee->name beantragt");
+        }
+
         return $appointment;
     }
 
@@ -127,6 +144,7 @@ class TimeslotsAppointmentsController extends Controller
 
         if($appointment->users()->count() == 0){
             Appointment::destroy($appointment->id);
+            $user->sendNotification("Termin gelöscht", "Es wurde ein Termin gelöscht, da es keine Teilnehmer mehr gibt");
             return response()->json(['message' => 'Deleted'], 200);
         }
 
@@ -160,12 +178,15 @@ class TimeslotsAppointmentsController extends Controller
 
         $invitee->getInvitations()->attach($appointment);
 
+        $invitee->sendNotification("Einladung zum Termin", "Sie wurden eingeladen, an einem Termin teilzunehmen");
+
         //$appointment->save();
 
         return $appointment;
     }
 
     public function add($profID, $timeslotID, Request $request, $id){
+        // TODO: does this make sense
         $validator = Validator::make($request->all(), [
             'attendee' => 'required|exists:users'
         ]);
@@ -209,6 +230,10 @@ class TimeslotsAppointmentsController extends Controller
         $appointment->is_accepted = true;
 
         $appointment->save();
+
+        foreach($appointment->users() as $attendee) {
+            $attendee->sendNotification("Termin akzeptiert", "Der Termin bei $user->name wurde akzeptiert");
+        }
     }
 
     public function reject($profID, $timeslotID, Request $request, $id) {
@@ -233,11 +258,15 @@ class TimeslotsAppointmentsController extends Controller
 
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
-        
+
         $appointment->is_accepted = false;
         $appointment->rejection_reason = $validated["rejection_reason"];
 
         $appointment->save();
+
+        foreach($appointment->users() as $attendee) {
+            $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $user->name wurde abgelehnt");
+        }
     }
 
     /**
@@ -255,7 +284,15 @@ class TimeslotsAppointmentsController extends Controller
         $slot = $user->timeslots()->whereId($timeslotID)->first();
         if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
 
+        $appointment = Appointment::whereId($id)->first();
+        if ($appointment != null) {
+            foreach ($appointment->users() as $attendee) {
+                $attendee->sendNotification("Termin gelöscht", "Der Termin bei $user->name wurde gelöscht");
+            }
+        }
+
         $slot->appointments()->destroy($id);
+
         return "ok";
     }
 }

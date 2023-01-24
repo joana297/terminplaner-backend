@@ -3,10 +3,12 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Mail\NotificationMail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Support\Facades\Mail;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Notification;
 use App\Models\Appointment;
@@ -70,5 +72,17 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function getInvitations(){
         return $this->hasMany(Appointment::class, 'appointments', 'invitee_id');
+    }
+
+    public function sendNotification(string $title, string $text) {
+        $notification = new Notification();
+        $notification->title = $title;
+        $notification->text = $text;
+        $notification->is_read = false;
+        $this->notifications()->save($notification);
+
+        if($this->email_notifications) {
+            Mail::to($this)->send(new NotificationMail($this, $title, $text));
+        }
     }
 }

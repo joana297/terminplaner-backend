@@ -38,8 +38,6 @@ class AuthController extends Controller
             'is_admin' => false
         ]);
 
-        //Mail::to($user)->send(new NotificationMail());
-
         $roles = [];
         if($user->is_professor) {
             $roles[] = "professor";

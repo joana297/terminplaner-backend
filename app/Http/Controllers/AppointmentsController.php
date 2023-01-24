@@ -32,6 +32,7 @@ class AppointmentsController extends Controller
      */
     public function store($studentID, PostAppointmentRequest $request)
     {
+        // TODO: maybe remove?
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
@@ -51,6 +52,8 @@ class AppointmentsController extends Controller
 
         $timeslot->appointments()->save($appointment);
         $user->appointments()->attach($appointment);
+
+        $timeslot->user()->first()->sendNotification("Termin erstellt", "Es wurde ein neuer Termin von $user->name erstellt");
 
         return $appointment;
     }
@@ -81,6 +84,7 @@ class AppointmentsController extends Controller
      */
     public function update($studentID, Request $request, $id)
     {
+        // TODO: maybe remove?
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
@@ -107,6 +111,7 @@ class AppointmentsController extends Controller
      */
     public function destroy($studentID, $id)
     {
+        // TODO: maybe remove?
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
