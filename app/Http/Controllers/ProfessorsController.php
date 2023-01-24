@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;#
 
+//TODO wenn appointments akzeptiert werden: ein Timeslot darf sich nicht mit einem anderen überschneiden -> alle appointments bei diesem timeslot, die sich mit dem akzeptierten appointment überschneiden, könnten gelöscht werden, sodass die Anzeige beim Dozenten garnicht erst was weirdes anzeigt. Es sei denn, dass appointments vom Professor zeitlich angepasst werden können, dann müssen diese Appointments noch dableiben und im Front-end eine Visuelle Lösung gefunden werden.
+
 class ProfessorsController extends Controller
 {
     /**
