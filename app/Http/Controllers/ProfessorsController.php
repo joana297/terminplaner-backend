@@ -46,6 +46,9 @@ class ProfessorsController extends Controller
         $fake = \Faker\Factory::create('en');
         $password = $fake->password(8,24);
         $user->password = Hash::make($password);
+
+        $user->markEmailAsVerified();
+
         $user->save();
 
         Mail::to($user)->send(new ProfessorCreatedMail($user, $password));

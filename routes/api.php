@@ -26,10 +26,12 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     $array = $user->toArray();
     $array['is_pending'] = $user->is_pending;
     $array['needs_password_change'] = $user->needs_password_change;
+    $array['has_verified_email'] = $user->$user->hasVerifiedEmail();
     return $array;
 });
 
-//TODO check that professor verified his email
+//TODO notification email
+//TODO check that admin can verify users
 
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors', ProfessorsController::class);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors.timeslots', TimeslotsController::class);
