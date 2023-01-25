@@ -12,6 +12,10 @@ use App\Models\Appointment;
 
 class TimeslotsAppointmentsController extends Controller
 {
+
+    static $multipleStudentsAllowed = ['Klausurbesprechung'];
+    static $multipleStudentsCount = 3;
+
     /**
      * Display a listing of the resource.
      *
@@ -178,7 +182,7 @@ class TimeslotsAppointmentsController extends Controller
 
         $invitee->getInvitations()->attach($appointment);
 
-        $invitee->sendNotification("Einladung zum Termin", "Sie wurden eingeladen, an einem Termin teilzunehmen");
+        $invitee->sendNotification("Einladung zum Termin", "Sie wurden von $user->name eingeladen, an einem Termin teilzunehmen");
 
         //$appointment->save();
 
@@ -186,16 +190,8 @@ class TimeslotsAppointmentsController extends Controller
     }
 
     public function add($profID, $timeslotID, Request $request, $id){
-        // TODO: does this make sense
-        $validator = Validator::make($request->all(), [
-            'attendee' => 'required|exists:users'
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['message' => $validator->errors()], 400);
-        }
-
-        $validated = $validator->validated();
+        if (Auth::user()->is_professor)
+            return response()->json(['message' => 'Unauthorized'], 403);
 
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
@@ -206,11 +202,17 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+        if(!in_array($appointment->timeslot()->first()->category, TimeslotsAppointmentsController::$multipleStudentsAllowed)) {
+            return response()->json(['message' => 'Multiple students not allowed'], 400);
+        }
 
-        $attendee = User::whereId($validated["attendee"])->where('is_professor', false);
-        if($attendee == null) return response()->json(['message' => 'attendee is not a student'], 400);
+        if($appointment->users()->whereId(Auth::id())->first() != null) return response()->json(['message' => 'Already an attendee'], 400);
 
+        if($appointment->users()->count() >= TimeslotsAppointmentsController::$multipleStudentsCount) {
+            return response()->json(['message' => 'Too many attendees'], 400);
+        }
+
+        $attendee = Auth::user();
         $attendee->appointments()->attach($appointment);
 
         return $appointment;

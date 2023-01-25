@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+// TODO: add attendee count
+
 class Appointment extends Model
 {
     use HasFactory;
@@ -29,18 +31,36 @@ class Appointment extends Model
         'to' => 'datetime'
     ];
 
-    protected $appends = ['professor_id'];
+    protected $appends = [
+        'professor_id',
+        'user_count'
+    ];
 
     public function timeslot() {
         return $this->belongsTo(Timeslot::class, 'timeslot_id');
     }
 
     public function users() {
-        return $this->belongsToMany(User::class, 'appointments_users', 'appointment_id');
+        /*
+        function belongsToMany(
+    string $related,
+    null|string $table = null,
+    null|string $foreignPivotKey = null,
+    null|string $relatedPivotKey = null,
+    null|string $parentKey = null,
+    null|string $relatedKey = null,
+    null|string $relation = null
+): \Illuminate\Database\Eloquent\Rela
+*/
+        return $this->belongsToMany(User::class, 'appointments_users', 'appointment_id', 'attendee_id');
     }
 
     public function getProfessorIdAttribute(){
         return $this->timeslot()->first()->creator_id;
+    }
+
+    public function getUserCountAttribute(){
+        return $this->users()->count();
     }
 
     public function checkValid(Timeslot $slot) {

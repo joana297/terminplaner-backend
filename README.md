@@ -23,11 +23,11 @@ The default credentials for some known users are:
 - Default admin:
   - E-Mail: `admin@hof-university.de`
   - Password: `iamadmin`
-- Default professor:
-  - E-Mail: `professor@hof-university.de`
+- Default professors:
+  - E-Mail: `professor1@hof-university.de` - `professor10@hof-university.de`
   - Password: `iamprofessor`
 - Default student:
-  - E-Mail: `student@hof-university.de`
+  - E-Mail: `student1@hof-university.de` - `student10@hof-university.de`
   - Password: `iamstudent`
 
 ---
