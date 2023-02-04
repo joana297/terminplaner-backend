@@ -229,7 +229,7 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        $checkValidReturnCode = $appointment->checkValid();
+        $checkValidReturnCode = $appointment->checkValid($slot);
         if($checkValidReturnCode != null){
             return response()->json(['message' => $checkValidReturnCode], 400);
         }
@@ -238,7 +238,7 @@ class TimeslotsAppointmentsController extends Controller
 
         $appointment->save();
 
-        foreach($appointment->users() as $attendee) {
+        foreach($appointment->users()->get() as $attendee) {
             $attendee->sendNotification("Termin akzeptiert", "Der Termin bei $user->name wurde akzeptiert");
         }
     }

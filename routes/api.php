@@ -43,6 +43,8 @@ Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('student
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('students.notifications', NotificationsController::class);
 // public function leave($profID, $timeslotID, Request $request, $id){
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/leave', [TimeslotsAppointmentsController::class, 'leave']);
+Route::middleware(['auth:sanctum', 'pending', 'verified'])->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/accept', [TimeslotsAppointmentsController::class, 'accept']);
+Route::middleware(['auth:sanctum', 'pending', 'verified'])->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/reject', [TimeslotsAppointmentsController::class, 'reject']);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/invite', [TimeslotsAppointmentsController::class, 'invite']);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->post('/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/add', [TimeslotsAppointmentsController::class, 'add']); //add Attendee
 
