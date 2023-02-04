@@ -41,17 +41,6 @@ class Appointment extends Model
     }
 
     public function users() {
-        /*
-        function belongsToMany(
-    string $related,
-    null|string $table = null,
-    null|string $foreignPivotKey = null,
-    null|string $relatedPivotKey = null,
-    null|string $parentKey = null,
-    null|string $relatedKey = null,
-    null|string $relation = null
-): \Illuminate\Database\Eloquent\Rela
-*/
         return $this->belongsToMany(User::class, 'appointments_users', 'appointment_id', 'attendee_id');
     }
 
@@ -75,6 +64,21 @@ class Appointment extends Model
             return "Appointment must be at least 10 minutes long";
 
         if($this->from->minute % 5 != 0 || $this->to->minute % 5 != 0) return "From and to must be a multiple of 5 minutes";
+        
+        foreach($slot->appointments()->get() as $currentAppointment){
+            if ($currentAppointment->id == $this->id) continue;
+            if (!$currentAppointment->is_accepted) continue;
+
+            #current appointment          ########                ######              ################                   ###############           #######
+            #this object                          ######     ################              ######               #########                      #######
+            #                                 passes             does not pass         does not pass                passes                     does not pass
+
+            if($currentAppointment->to <= $this->from || $this->to <= $currentAppointment->from){
+                continue;
+            }else{
+                return "Appointment is overlapping with a different appointment";
+            }
+        }
 
         return null;
     }

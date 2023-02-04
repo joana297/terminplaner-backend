@@ -229,6 +229,11 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
+        $checkValidReturnCode = $appointment->checkValid();
+        if($checkValidReturnCode != null){
+            return response()->json(['message' => $checkValidReturnCode], 400);
+        }
+
         $appointment->is_accepted = true;
 
         $appointment->save();
