@@ -30,8 +30,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $array;
 });
 
-//TODO notification email
-//TODO check that admin can verify users
+//TODO notification email -> via userstories
 
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors', ProfessorsController::class);
 Route::middleware(['auth:sanctum', 'pending', 'verified'])->apiResource('professors.timeslots', TimeslotsController::class);
