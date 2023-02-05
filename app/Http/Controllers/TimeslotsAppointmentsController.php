@@ -60,6 +60,11 @@ class TimeslotsAppointmentsController extends Controller
             return response()->json(['message' => $error], 400);
         }
 
+        $timeError = $appointment->checkAtLeast24Hours();
+        if($timeError != null) {
+            return response()->json(['message' => $timeError], 400);
+        }
+
         $slot->appointments()->save($appointment);
         $attendee->appointments()->attach($appointment);
 
@@ -114,6 +119,11 @@ class TimeslotsAppointmentsController extends Controller
         $error = $appointment->checkValid($slot);
         if($error != null) {
             return response()->json(['message' => $error], 400);
+        }
+
+        $timeError = $appointment->checkAtLeast24Hours();
+        if($timeError != null) {
+            return response()->json(['message' => $timeError], 400);
         }
 
         $appointment->save();
@@ -183,8 +193,6 @@ class TimeslotsAppointmentsController extends Controller
         $invitee->getInvitations()->attach($appointment);
 
         $invitee->sendNotification("Einladung zum Termin", "Sie wurden von $user->name eingeladen, an einem Termin teilzunehmen");
-
-        //$appointment->save();
 
         return $appointment;
     }
@@ -284,7 +292,6 @@ class TimeslotsAppointmentsController extends Controller
      */
     public function destroy($profID, $timeslotID, $id)
     {
-        if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($profID)->where('is_professor', true)->first();
         if($user == null) return response()->json(['message' => 'Not a professor'], 404);
 
@@ -292,7 +299,11 @@ class TimeslotsAppointmentsController extends Controller
         if($slot == null) return response()->json(['message' => 'Not a timeslot'], 404);
 
         $appointment = Appointment::whereId($id)->first();
+
+        if(Auth::id() != $profID && $appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
+
         if ($appointment != null) {
+            $user->sendNotification("Termin gelöscht", "Ein Termin wurde gelöscht");
             foreach ($appointment->users() as $attendee) {
                 $attendee->sendNotification("Termin gelöscht", "Der Termin bei $user->name wurde gelöscht");
             }
