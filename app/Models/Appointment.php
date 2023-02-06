@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
-// TODO: change date format
-
 class Appointment extends Model
 {
     use HasFactory;
@@ -47,6 +45,10 @@ class Appointment extends Model
 
     public function getProfessorIdAttribute(){
         return $this->timeslot()->first()->creator_id;
+    }
+
+    public function getTimeslotIdAttribute(){
+        return $this->timeslot()->first()->id;
     }
 
     public function getUserCountAttribute(){

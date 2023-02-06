@@ -16,30 +16,22 @@ class AppointmentsController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index($studentID)
+    public function index($userID)
     {
-        // TODO: add invited appointments
-        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
-        $user = User::whereId($studentID)->where('is_professor', false)->first();
-        if($user == null) return response()->json(['message' => 'Not a student'], 404);
-        return $user->appointments()->get();
+        if(Auth::id() != $userID) return response()->json(['message' => 'Unauthorized'], 403);
+
+        $user = Auth::user();
+
+        if($user->is_professor){
+            $appointments = [];
+            array_merge($appointments, $user->getInvitations()->get()->toArray());
+            foreach($user->timeslots()->get() as $timeslot){
+                array_merge($appointments, $timeslot->appointments()->get()->toArray());
+            }
+            return $appointments;
+            //return $user->getInvitations()->get();
+        }else{
+            return $user->appointments()->get();
+        }
     }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($studentID, $id)
-    {
-        if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
-        $user = User::whereId($studentID)->where('is_professor', false)->first();
-        if($user == null) return response()->json(['message' => 'Not a student'], 404);
-
-        $appointment = $user->appointments()->find($id);
-        if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
-        return $appointment;
-    }
-
 }

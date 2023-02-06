@@ -112,6 +112,8 @@ Invites another professor to an appointment
 ### POST            api/professors/{profID}/timeslots/{timeslotID}/appointments/{id}/leave (Student only)
 Removes the current user from an appointment and deletes the appointment if there are no more attendees
 
+### GET|HEAD        api/professors/{professor}/appointments (Self only)
+
 ### GET|HEAD        api/professors/{professor}/notifications (Self only)
 
 ### POST            api/professors/{professor}/notifications (Self only)
@@ -137,8 +139,6 @@ Fields: `email`, `password`, `name`, `faculty`
 ### DELETE          api/students/{student} (Self/Admin only)
 
 ### GET|HEAD        api/students/{student}/appointments (Self only)
-
-### GET|HEAD        api/students/{student}/appointments/{appointment}  (Self only)
 
 ### GET|HEAD        api/students/{student}/notifications (Self only)
 

@@ -71,7 +71,7 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     public function getInvitations(){
-        return $this->hasMany(Appointment::class, 'appointments', 'invitee_id');
+        return $this->hasMany(Appointment::class, 'invitee_id');
     }
 
     public function sendNotification(string $title, string $text) {
