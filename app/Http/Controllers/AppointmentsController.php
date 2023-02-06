@@ -18,6 +18,7 @@ class AppointmentsController extends Controller
      */
     public function index($studentID)
     {
+        // TODO: add invited appointments
         if(Auth::id() != $studentID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::whereId($studentID)->where('is_professor', false)->first();
         if($user == null) return response()->json(['message' => 'Not a student'], 404);
