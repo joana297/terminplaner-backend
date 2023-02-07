@@ -52,6 +52,20 @@ class Timeslot extends Model
 
         if($this->from->minute % 5 != 0 || $this->to->minute % 5 != 0) return "From and to must be a multiple of 5 minutes";
 
+        foreach($this->user()->timeslots()->get() as $currentTimeslot){
+            if ($currentTimeslot->id == $this->id) continue;
+
+            #current timeslot          ########                ######              ################                   ###############           #######
+            #this object                          ######     ################              ######               #########                      #######
+            #                                 passes             does not pass         does not pass                passes                     does not pass
+
+            if($currentTimeslot->to <= $this->from || $this->to <= $currentTimeslot->from){
+                continue;
+            }else{
+                return "Timeslot is overlapping with a different timeslot";
+            }
+        }
+
         return null;
     }
 
