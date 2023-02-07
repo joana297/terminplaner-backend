@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Carbon;
 
 class Timeslot extends Model
 {
@@ -41,6 +42,7 @@ class Timeslot extends Model
     }
 
     public function checkValid() {
+        if (Carbon::now() > $this->from) return "Timestamp is in the past";
         if (
             $this->from->second != 0 || $this->from->micro != 0
             || $this->to->second != 0 || $this->to->micro != 0

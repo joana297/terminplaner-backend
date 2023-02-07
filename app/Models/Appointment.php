@@ -56,6 +56,7 @@ class Appointment extends Model
     }
 
     public function checkValid(Timeslot $slot) {
+        if (Carbon::now() > $this->from) return "Timestamp is in the past";
         if($this->from < $slot->from || $this->to > $slot->to) return "Outside of timeslot";
         if (
             $this->from->second != 0 || $this->from->micro != 0
