@@ -58,6 +58,17 @@ class UserSeeder extends Seeder
                 ->all());
         }
 
+        User::factory()
+            ->count(1)
+            ->state(['is_professor' => false])
+            ->state(['is_admin' => false])
+            ->state(['email' => "studentunverified@hof-university.de"])
+            ->state(['password' => Hash::make('iamstudent')])
+            ->state(['is_pending' => false])
+            ->state(['email_verified_at' => null])
+            ->hasNotifications(5)
+            ->create();
+
         $profs = array_merge($profs, User::factory()
             ->count(20)
             ->state(['is_professor' => true])

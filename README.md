@@ -29,6 +29,9 @@ The default credentials for some known users are:
 - Default student:
   - E-Mail: `student1@hof-university.de` - `student10@hof-university.de`
   - Password: `iamstudent`
+- Default student (not pending and E-Mail not verfied)
+  - E-Mail: `studentunverified@hof-university.de`
+  - Password: `iamstudent`
 
 ---
 
