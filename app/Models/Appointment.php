@@ -36,7 +36,7 @@ class Appointment extends Model
     ];
 
     public function timeslot() {
-        return $this->belongsTo(Timeslot::class, 'timeslot_id');
+        return $this->belongsTo(Timeslot::class);
     }
 
     public function users() {
@@ -45,10 +45,6 @@ class Appointment extends Model
 
     public function getProfessorIdAttribute(){
         return $this->timeslot()->first()->creator_id;
-    }
-
-    public function getTimeslotIdAttribute(){
-        return $this->timeslot()->first()->id;
     }
 
     public function getUserCountAttribute(){

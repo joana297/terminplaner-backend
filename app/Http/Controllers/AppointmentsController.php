@@ -24,9 +24,9 @@ class AppointmentsController extends Controller
 
         if($user->is_professor){
             $appointments = [];
-            array_merge($appointments, $user->getInvitations()->get()->toArray());
+            $appointments = array_merge($appointments, $user->getInvitations()->get()->all());
             foreach($user->timeslots()->get() as $timeslot){
-                array_merge($appointments, $timeslot->appointments()->get()->toArray());
+                $appointments = array_merge($appointments, $timeslot->appointments()->get()->all());
             }
             return $appointments;
             //return $user->getInvitations()->get();

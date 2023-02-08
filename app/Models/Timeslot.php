@@ -38,7 +38,7 @@ class Timeslot extends Model
     }
 
     public function appointments() {
-        return $this->hasMany(Appointment::class, 'timeslot_id');
+        return $this->hasMany(Appointment::class);
     }
 
     public function checkValid() {

@@ -18,6 +18,8 @@ class TimeslotFactory extends Factory
     public function definition()
     {
         $from = fake()->dateTimeBetween("now", "+4 weeks");
+        $seconds = $from->getTimestamp() % (60 * 5);
+        $from->setTimestamp($from->getTimestamp() - $seconds);
         $time = new DateInterval("PT1H");
         $to = clone $from;
         $to->add($time);

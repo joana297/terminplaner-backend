@@ -30,8 +30,11 @@ class UserSeeder extends Seeder
             ->create();
 
 
+        $students = [];
+        $profs = [];
+
         for ($i = 1; $i <= 10; $i++) {
-            User::factory()
+            $profs = array_merge($profs, User::factory()
                 ->count(1)
                 ->state(['is_professor' => true])
                 ->state(['is_admin' => false])
@@ -39,49 +42,55 @@ class UserSeeder extends Seeder
                 ->state(['password' => Hash::make('iamprofessor')])
                 ->hasTimeslots(10)
                 ->hasNotifications(5)
-                ->create();
+                ->create()
+                ->all());
         }
 
         for ($i = 1; $i <= 10; $i++) {
-            User::factory()
+            $students = array_merge($students, User::factory()
                 ->count(1)
                 ->state(['is_professor' => false])
                 ->state(['is_admin' => false])
                 ->state(['email' => "student$i@hof-university.de"])
                 ->state(['password' => Hash::make('iamstudent')])
                 ->hasNotifications(5)
-                ->create();
+                ->create()
+                ->all());
         }
 
-        $profs = User::factory()
-            ->count(50)
+        $profs = array_merge($profs, User::factory()
+            ->count(20)
             ->state(['is_professor' => true])
             ->state(['is_admin' => false])
             ->hasTimeslots(10)
             ->hasNotifications(5)
-            ->create();
+            ->create()
+            ->all());
 
-        $students = User::factory()
-            ->count(50)
+        $students = array_merge($students, User::factory()
+            ->count(20)
             ->state(['is_professor' => false])
             ->state(['is_admin' => false])
             ->hasNotifications(5)
-            ->create();
+            ->create()
+            ->all());
 
         foreach($students as $s) {
             for($i = 0; $i < 2; $i++) {
-                $prof = $profs[rand(0, count($students) - 1)];
+                $prof = $profs[rand(0, count($profs) - 1)];
                 $slots = $prof->timeslots()->get();
                 $slot = $slots[rand(0, count($slots) - 1)];
 
                 $a = new Appointment();
                 $toclone = clone $slot->to;
 
-                $toclone->sub(new DateInterval('PT0H10M'));
+                $toclone->sub(new DateInterval('PT0H15M'));
 
-                $a->from = rand($slot->from->getTimestamp(), $toclone->getTimestamp()); //$faker->dateTimeBetween($slot->from->getTimestamp(), $toclone->getTimestamp());
+                $fromTime = rand($slot->from->getTimestamp(), $toclone->getTimestamp()); //$faker->dateTimeBetween($slot->from->getTimestamp(), $toclone->getTimestamp());
+                $seconds = $fromTime % (60 * 5);
+                $a->from = $fromTime + ((60 * 5) - $seconds);
                 $a->to = clone $a->from;
-                $a->to->add(new DateInterval("PT0H10M"));
+                $a->to = $a->to->add(new DateInterval("PT0H10M"));
 
 
                 //$a->from = $slot->from;
