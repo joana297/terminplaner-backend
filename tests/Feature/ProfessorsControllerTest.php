@@ -98,7 +98,7 @@ class ProfessorsControllerTest extends TestCase
 
         $createdProf = User::whereId($response['id'])->where('is_professor', true)->first();
         $this->assertNotNull($createdProf);
-        $this->assertNull($createdProf['email_verified_at']);
+        $this->assertNotNull($createdProf['email_verified_at']);
         $this->assertEquals(false, $createdProf['is_pending']);
         $this->assertEquals(true, $createdProf['needs_password_change']);
     }
@@ -343,7 +343,7 @@ class ProfessorsControllerTest extends TestCase
 
         $response->assertJsonMissing($prof);
         $this->assertArrayHasKey("message", $response);
-        
+
         $this->assertEquals($prof["name"], User::whereId($currentUser->id)->first()->name);
         $this->assertEquals($prof["email"], User::whereId($currentUser->id)->first()->email);
         $this->assertEquals($prof["faculty"], User::whereId($currentUser->id)->first()->faculty);
@@ -407,7 +407,7 @@ class ProfessorsControllerTest extends TestCase
 
         $response->assertJsonMissing($prof);
         $this->assertArrayHasKey("message", $response);
-        
+
         $this->assertNotEquals($prof["name"], User::whereId($currentUser->id)->first()->name);
         $this->assertEquals($prof["email"], User::whereId($currentUser->id)->first()->email);
         $this->assertNotEquals($prof["faculty"], User::whereId($currentUser->id)->first()->faculty);
