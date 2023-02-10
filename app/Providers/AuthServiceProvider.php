@@ -40,7 +40,7 @@ class AuthServiceProvider extends ServiceProvider
 
         // https://dev.to/frknasir/laravel-easily-customize-email-verification-url-58f9
         VerifyEmail::createUrlUsing(function ($notifiable) {
-            $frontendUrl = 'http://localhost:42068/verify';
+            $frontendUrl = env("FRONTEND_URL");
 
             $verifyUrl = URL::temporarySignedRoute(
                 'verification.verify',

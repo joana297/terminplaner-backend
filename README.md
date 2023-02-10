@@ -10,6 +10,8 @@ Copy `.env.example` to `.env` and change the `DB_` variables according to your d
 
 Change the `MAIL_MAILER` variable in your `.env` to `log`.
 
+Add `FRONTEND_URL="http://localhost:42068/verify"` to your `.env` file.
+
 Run the following commands to set up your database and run the server:
 ```bash
 composer update
