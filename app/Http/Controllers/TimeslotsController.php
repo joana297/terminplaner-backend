@@ -38,7 +38,7 @@ class TimeslotsController extends Controller
         $slot = new Timeslot();
         $slot->fill($request->all());
 
-        $slotError = $slot->checkValid();
+        $slotError = $slot->checkValid($user);
         if($slotError != null){
             return response()->json(['message' => $slotError], 400);
         }
@@ -83,7 +83,7 @@ class TimeslotsController extends Controller
 
         $slot->fill($request->all());
 
-        $slotError = $slot->checkValid();
+        $slotError = $slot->checkValid($user);
         if($slotError != null){
             return response()->json(['message' => $slotError], 400);
         }

@@ -41,7 +41,7 @@ class Timeslot extends Model
         return $this->hasMany(Appointment::class);
     }
 
-    public function checkValid() {
+    public function checkValid(User $user) {
         if (Carbon::now() > $this->from) return "Timestamp is in the past";
         if (
             $this->from->second != 0 || $this->from->micro != 0
@@ -54,7 +54,7 @@ class Timeslot extends Model
 
         if($this->from->minute % 5 != 0 || $this->to->minute % 5 != 0) return "From and to must be a multiple of 5 minutes";
 
-        foreach($this->user()->timeslots()->get() as $currentTimeslot){
+        foreach($user->timeslots()->get() as $currentTimeslot){
             if ($currentTimeslot->id == $this->id) continue;
 
             #current timeslot          ########                ######              ################                   ###############           #######
