@@ -69,6 +69,16 @@ class UserSeeder extends Seeder
             ->hasNotifications(5)
             ->create();
 
+        User::factory()
+            ->count(1)
+            ->state(['is_professor' => true])
+            ->state(['is_admin' => false])
+            ->state(['email' => "professorneedspasswordchange@hof-university.de"])
+            ->state(['password' => Hash::make('iamprofessor')])
+            ->state(['needs_password_change' => true])
+            ->hasNotifications(5)
+            ->create();
+
         $profs = array_merge($profs, User::factory()
             ->count(20)
             ->state(['is_professor' => true])

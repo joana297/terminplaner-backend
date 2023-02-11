@@ -34,7 +34,9 @@ The default credentials for some known users are:
 - Default student (not pending and E-Mail not verfied)
   - E-Mail: `studentunverified@hof-university.de`
   - Password: `iamstudent`
-
+- Default professor (needs password change)
+  - E-Mail: `professorneedspasswordchange@hof-university.de`
+  - Password: `iamprofessor`
 ---
 
 ## Run the Tests
