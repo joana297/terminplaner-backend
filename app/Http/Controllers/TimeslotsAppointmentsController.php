@@ -279,7 +279,7 @@ class TimeslotsAppointmentsController extends Controller
 
         $appointment->save();
 
-        foreach($appointment->users() as $attendee) {
+        foreach($appointment->users()->get() as $attendee) {
             $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $user->name wurde abgelehnt");
         }
     }
