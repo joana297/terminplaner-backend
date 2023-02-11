@@ -304,12 +304,12 @@ class TimeslotsAppointmentsController extends Controller
 
         if ($appointment != null) {
             $user->sendNotification("Termin gelöscht", "Ein Termin wurde gelöscht");
-            foreach ($appointment->users() as $attendee) {
+            foreach ($appointment->users()->get() as $attendee) {
                 $attendee->sendNotification("Termin gelöscht", "Der Termin bei $user->name wurde gelöscht");
             }
         }
 
-        $slot->appointments()->destroy($id);
+        $slot->appointments()->first()->destroy($id);
 
         return "ok";
     }
