@@ -9,6 +9,7 @@ use App\Http\Requests\PostTimeslotsAppointmentRequest;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Appointment;
+use Illuminate\Validation\Rule;
 
 class TimeslotsAppointmentsController extends Controller
 {
@@ -167,8 +168,12 @@ class TimeslotsAppointmentsController extends Controller
 
     public function invite($profID, $timeslotID, Request $request, $id){
         if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
+
         $validator = Validator::make($request->all(), [
-            'invitee' => 'required|exists:users'
+            'invitee' => [
+                'required',
+                Rule::exists('users', 'id'),
+            ],#'required|exists:App\Models\User'
         ]);
 
         if ($validator->fails()) {
@@ -187,10 +192,10 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        $invitee = User::whereId($validated["invitee"])->where('is_professor', true);
+        $invitee = User::whereId($validated["invitee"])->where('is_professor', true)->first();
         if($invitee == null) return response()->json(['message' => 'invitee not a professor'], 400);
 
-        $invitee->getInvitations()->attach($appointment);
+        $invitee->getInvitations()->save($appointment);
 
         $invitee->sendNotification("Einladung zum Termin", "Sie wurden von $user->name eingeladen, an einem Termin teilzunehmen");
 
