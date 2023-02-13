@@ -130,7 +130,7 @@ class TimeslotsAppointmentsController extends Controller
         $appointment->save();
 
         if($isProf) {
-            foreach($appointment->users() as $attendee) {
+            foreach($appointment->users()->get() as $attendee) {
                 $attendee->sendNotification("Termin geändert", "Es wurde gab eine Änderung am Termin bei $user->name");
             }
         }else {
