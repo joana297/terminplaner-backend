@@ -17,11 +17,17 @@ Run the following commands to set up your database and run the server:
 composer update
 php artisan key:generate
 php artisan migrate
-php artisan db:seed
+php artisan db:seed AdminSeeder
 php artisan serve --port 8080
 ```
 
-The default credentials for some known users are:
+For Testing purposes you can also run the `DatabaseSeeder` instead of the `AdminSeeder`, to genereate testing users with the following default credentials.
+To run the DatabaseSeeder run:
+```bash
+php artisan db:seed
+```
+
+The default credentials for some known users (in the `UserSeeder`) are:
 - Default admin:
   - E-Mail: `admin@hof-university.de`
   - Password: `iamadmin`
