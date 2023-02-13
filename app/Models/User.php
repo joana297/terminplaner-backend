@@ -45,7 +45,6 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_notifications',
         'is_professor',
         'needs_password_change',
-        'is_pending',
         'email_verified_at'
     ];
 
