@@ -33,6 +33,10 @@ class Timeslot extends Model
         'to' => 'datetime'
     ];
 
+    protected $with = [
+        'appointments'
+    ];
+
     public function user() {
         return $this->belongsTo(User::class, 'creator_id');
     }
