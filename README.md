@@ -10,7 +10,7 @@ Copy `.env.example` to `.env` and change the `DB_` variables according to your d
 
 Change the `MAIL_MAILER` variable in your `.env` to `log`.
 
-Add `FRONTEND_URL="http://localhost:42068/verify"` to your `.env` file.
+Add `FRONTEND_URL="http://[yourFrontEndDomain]:[yourFrontEndPort]/verify"` to your `.env` file.
 
 Run the following commands to set up your database and run the server:
 ```bash
@@ -50,7 +50,7 @@ To run the tests, copy your `.env` to `.env.testing` and change the database cre
 
 Then run the following command in the terminal:
 ```
-php artisan test
+php artisan test --env=testing
 ```
 
 ## API URLs
