@@ -21,15 +21,6 @@ class UserSeeder extends Seeder
     {
         //$faker = new Faker();
 
-        User::factory()
-            ->count(1)
-            ->state(['is_professor' => true])
-            ->state(['is_admin' => true])
-            ->state(['email' => 'admin@hof-university.de'])
-            ->state(['password' => Hash::make('iamadmin')])
-            ->create();
-
-
         $students = [];
         $profs = [];
 
