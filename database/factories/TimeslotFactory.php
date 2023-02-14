@@ -27,7 +27,8 @@ class TimeslotFactory extends Factory
             "from" => $from,
             "to" => $to,
             "room" => fake()->randomElements(['A', 'B', 'C', 'D'])[0] . fake()->randomNumber(3, false),
-            "category" => fake()->randomElements(["Bachelorarbeit", "Klausurbesprechung", fake()->sentence()])[0]
+            #"category" => fake()->randomElements(["Bachelorarbeit", "Klausurbesprechung", fake()->sentence()])[0]
+            "category" => fake()->randomElements(["Klausureinsicht", "Bachelorarbeit", "Masterarbeit", "Sonstige Themen"])[0]
         ];
     }
 }
