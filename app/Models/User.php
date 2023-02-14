@@ -42,7 +42,6 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $hidden = [
         'password',
         'remember_token',
-        'email_notifications',
         'is_professor',
         'needs_password_change',
         'email_verified_at'
