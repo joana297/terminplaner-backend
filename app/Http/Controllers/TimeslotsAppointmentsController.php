@@ -54,7 +54,6 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = new Appointment();
         $appointment->fill($request->all());
         $appointment->is_accepted = false;
-        $appointment->rejection_reason = null;
 
         $error = $appointment->checkValid($slot);
         if ($error != null) {
@@ -280,12 +279,11 @@ class TimeslotsAppointmentsController extends Controller
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
         $appointment->is_accepted = false;
-        $appointment->rejection_reason = $validated["rejection_reason"];
 
         $appointment->save();
 
         foreach($appointment->users()->get() as $attendee) {
-            $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $user->name wurde abgelehnt");
+            $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $user->name wurde abgelehnt:\n". $validated["rejection_reason"]);
         }
     }
 
