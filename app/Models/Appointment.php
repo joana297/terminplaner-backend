@@ -91,4 +91,11 @@ class Appointment extends Model
         return null;
     }
 
+    public function notifyRejection($rejectionReason) {
+        $professor = $this->timeslot()->first()->user()->first();
+        foreach($this->users()->get() as $attendee) {
+            $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $professor->name wurde abgelehnt:\n". $rejectionReason);
+        }
+    }
+
 }

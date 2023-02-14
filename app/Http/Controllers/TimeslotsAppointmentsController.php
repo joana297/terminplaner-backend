@@ -152,9 +152,7 @@ class TimeslotsAppointmentsController extends Controller
 
         if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
 
-        $appointment->users()->detach(Auth::user()); //fill($request->all());
-
-        //$appointment->save();
+        $appointment->users()->detach(Auth::user());
 
         if($appointment->users()->count() == 0){
             Appointment::destroy($appointment->id);
@@ -266,7 +264,6 @@ class TimeslotsAppointmentsController extends Controller
 
         $validated = $validator->validated();
 
-
         if(Auth::id() != $profID && !Auth::user()->is_admin) return response()->json(['message' => 'Unauthorized'], 403);
 
         $user = User::whereId($profID)->where('is_professor', true)->first();
@@ -278,13 +275,9 @@ class TimeslotsAppointmentsController extends Controller
         $appointment = $slot->appointments()->whereId($id)->first();
         if($appointment == null) return response()->json(['message' => 'Not an appointment'], 404);
 
-        $appointment->is_accepted = false;
+        $appointment->notifyRejection($validated['rejection_reason']);
 
-        $appointment->save();
-
-        foreach($appointment->users()->get() as $attendee) {
-            $attendee->sendNotification("Termin abgelehnt", "Der Termin bei $user->name wurde abgelehnt:\n". $validated["rejection_reason"]);
-        }
+        Appointment::destroy($appointment->id);
     }
 
     /**
@@ -314,6 +307,6 @@ class TimeslotsAppointmentsController extends Controller
 
         $slot->appointments()->first()->destroy($id);
 
-        return "ok";
+        return response()->json(['message' => 'Deleted']);
     }
 }

@@ -102,14 +102,29 @@ class TimeslotsController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($profID, $id)
+    public function destroy($profID, Request $request, $id)
     {
+        $validator = Validator::make($request->all(), [
+            'rejection_reason' => 'required|string|min:1|max:1024',
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json(['message' => $validator->errors()], 400);
+        }
+
+        $validated = $validator->validated();
+
         if(Auth::id() != $profID) return response()->json(['message' => 'Unauthorized'], 403);
         $user = User::find($profID);
         if($user == null || !$user->is_professor) return response()->json(['message' => 'Not a professor'], 404);
         $slot = $user->timeslots()->whereId($id)->first();
-        if($slot == null) return "ok";
+        if($slot == null) response()->json(['message' => 'Already deleted']);
+
+        foreach($slot->appointments()->get() as $appointment) {
+            $appointment->notifyRejection($validated['rejection_reason']);
+        }
+
         Timeslot::destroy($slot->id);
-        return "ok";
+        return response()->json(['message' => 'Deleted']);
     }
 }
