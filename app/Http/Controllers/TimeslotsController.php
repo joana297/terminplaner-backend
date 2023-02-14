@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Timeslot;
 use App\Http\Requests\PostTimeslotRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class TimeslotsController extends Controller
 {
