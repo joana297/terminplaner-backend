@@ -108,15 +108,6 @@ class UserSeeder extends Seeder
                 //$a->from = $slot->from;
                 //$a->to = $slot->to;
                 $isaccepted = (bool) rand(0,1);
-                if($isaccepted == false){
-                    if((bool) rand(0,1)){
-                        $s->sendNotification("Termin abgelehnt", "Der Termin bei $prof->name wurde abgelehnt:\n". $faker->sentence());
-                    }else{
-                        $a->rejection_reason = null;
-                    }
-                }else{
-                    $a->rejection_reason = null;
-                }
                 $a->is_accepted = $isaccepted;
 
                 $a->timeslot_id = $slot->id;
