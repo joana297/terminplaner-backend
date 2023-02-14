@@ -153,7 +153,7 @@ class TimeslotsAppointmentsController extends Controller
 
         if($appointment->users()->whereId(Auth::id())->first() == null) return response()->json(['message' => 'Unauthorized'], 403);
 
-        $appointment->users()->whereId(Auth::id())->detach(); //fill($request->all());
+        $appointment->users()->detach(Auth::user()); //fill($request->all());
 
         //$appointment->save();
 
