@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'paths' => ['api/*', 'sanctum/csrf-cookie', 'email/verification-notification'],
+    'paths' => ['api/*', 'sanctum/csrf-cookie', 'email/verification-notification', 'email/verify/*'],
 
     'allowed_methods' => ['*'],
 
