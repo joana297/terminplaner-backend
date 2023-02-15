@@ -1,5 +1,8 @@
 # Terminplaner
 
+## Documents
+The Documents reside in the `documents` branch.
+
 ## Requirements:
 - Composer (PHP)
 
